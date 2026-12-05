@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article>
+  <div class="meta">{% assign cat = site.data.categories | where: 'id', page.category | first %}{% if cat %}<a class="line-tag" style="--line: {{ cat.color }}" href="{{ '/category/' | append: cat.id | append: '/' | relative_url }}"><span class="line-dot" aria-hidden="true"></span>{{ cat.title }}</a>{% endif %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time></div>
+  <h1 class="page-title">{{ page.title }}</h1>
+  {% if page.roadmap %}<p class="meta">로드맵 주제: <a href="{{ '/roadmap/' | relative_url }}">{{ page.roadmap }}</a></p>{% endif %}
+  <div class="prose">
+{{ content }}
+  </div>
+  {% if page.related %}
+  <aside class="related">
+    <h2>관련 개념</h2>
+    <ul>
+    {% for topic in page.related %}
+      {% assign hit = site.posts | where: 'roadmap', topic | first %}
+      {% if hit %}<li class="done"><a href="{{ hit.url | relative_url }}">{{ topic }}</a></li>{% else %}<li>{{ topic }}</li>{% endif %}
+    {% endfor %}
+    </ul>
+    <p class="meta">전체 목록은 <a href="{{ '/roadmap/' | relative_url }}">로드맵</a>에 있습니다. 밑줄이 있는 건 글로 정리한 것입니다.</p>
+  </aside>
+  {% endif %}
+  {% if page.tags.size > 0 %}<p class="tags">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a>{% endfor %}</p>{% endif %}
+</article>
+{% if page.mermaid %}
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, theme: 'neutral', securityLevel: 'strict' });
+</script>
+{% endif %}

@@ -1,0 +1,1 @@
+{% assign name = include.topic.topic | default: include.topic %}{% assign hit = site.posts | where: 'roadmap', name | first %}{% assign state = 'none' %}{% if hit %}{% assign state = 'written' %}{% elsif include.topic.status == 'studied' %}{% assign state = 'studied' %}{% elsif include.topic.status == 'studying' %}{% assign state = 'studying' %}{% endif %}

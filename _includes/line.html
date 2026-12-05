@@ -1,0 +1,11 @@
+{% assign limit = include.limit | default: 100 %}
+<section class="line" id="{{ include.cat.id }}" style="--line: {{ include.cat.color }}">
+  <h2 class="line-name"><span class="line-dot" aria-hidden="true"></span><a href="{{ '/category/' | append: include.cat.id | append: '/' | relative_url }}">{{ include.cat.title }}</a><span class="line-count">{{ include.items.size }}편</span></h2>
+  {% if include.lead %}<p class="line-lead">{{ include.cat.lead }}</p>{% endif %}
+  <ol class="stations">
+  {% for post in include.items limit: limit %}
+    <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  {% endfor %}
+  </ol>
+  {% if include.items.size > limit %}<p class="line-more"><a href="{{ '/category/' | append: include.cat.id | append: '/' | relative_url }}">{{ include.items.size }}편 모두 보기</a></p>{% endif %}
+</section>

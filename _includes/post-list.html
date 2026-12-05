@@ -1,0 +1,12 @@
+{% if include.posts.size > 0 %}
+<ul class="list">
+{% for post in include.posts limit: include.limit %}
+  <li>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <span class="meta">{{ post.date | date: '%Y.%m.%d' }}</span>
+  </li>
+{% endfor %}
+</ul>
+{% else %}
+<p class="empty">{{ include.empty | default: '아직 글이 없습니다.' }}</p>
+{% endif %}

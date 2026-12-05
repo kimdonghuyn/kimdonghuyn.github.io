@@ -1,0 +1,11 @@
+---
+layout: default
+---
+{% assign cat = site.data.categories | where: 'id', page.category_id | first %}
+{% assign items = site.posts | where: 'category', cat.id | sort: 'order' %}
+<p class="meta"><a href="{{ '/posts/' | relative_url }}">글</a></p>
+<h1 class="page-title cat-title" style="--line: {{ cat.color }}"><span class="line-dot" aria-hidden="true"></span>{{ cat.title }}</h1>
+<p class="lead">{{ cat.lead }}. 위에서부터 읽는 순서이고 모두 {{ items.size }}편입니다.</p>
+<div class="cat-rows">
+{% include post-rows.html posts=items hide_cat=true %}
+</div>

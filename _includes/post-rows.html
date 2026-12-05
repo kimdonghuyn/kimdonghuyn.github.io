@@ -1,0 +1,10 @@
+<ul class="rows">
+{% for post in include.posts limit: include.limit %}
+  {% assign cat = site.data.categories | where: 'id', post.category | first %}
+  <li>
+    <a class="row-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if post.summary %}<p>{{ post.summary }}</p>{% endif %}
+    <div class="row-meta">{% if cat and include.hide_cat != true %}<a class="line-tag" style="--line: {{ cat.color }}" href="{{ '/category/' | append: cat.id | append: '/' | relative_url }}"><span class="line-dot" aria-hidden="true"></span>{{ cat.title }}</a>{% endif %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time></div>
+  </li>
+{% endfor %}
+</ul>

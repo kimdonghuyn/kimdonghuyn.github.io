@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+{% feed_meta %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap wrap-wide">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <nav>
+      {% for item in site.data.nav %}{% assign here = false %}{% if item.url == '/' %}{% if page.url == '/' %}{% assign here = true %}{% endif %}{% elsif page.url contains item.url %}{% assign here = true %}{% endif %}<a href="{{ item.url | relative_url }}"{% if here %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+    </nav>
+  </div>
+</header>
+<main class="wrap{% if page.wide %} wrap-wide{% endif %}">
+{{ content }}
+</main>
+<footer class="site-footer">
+  <div class="wrap wrap-wide">
+    <span>© {{ site.time | date: '%Y' }} {{ site.author }}</span>
+    <span><a href="https://github.com/kimdonghuyn">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,35 @@
+---
+layout: default
+title: 로드맵
+permalink: /roadmap/
+---
+{% assign total = 0 %}{% assign written = 0 %}{% assign studied = 0 %}{% assign studying = 0 %}
+{% for group in site.data.roadmap %}{% for topic in group.topics %}{% include topic-state.html topic=topic %}{% assign total = total | plus: 1 %}{% if state == 'written' %}{% assign written = written | plus: 1 %}{% elsif state == 'studied' %}{% assign studied = studied | plus: 1 %}{% elsif state == 'studying' %}{% assign studying = studying | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
+{% assign reached = written | plus: studied %}
+{% assign percent = reached | times: 100 | divided_by: total %}
+<h1 class="page-title">로드맵</h1>
+<p class="lead">공부할 주제를 분야별로 모았습니다. 공부하면서 하나씩 채워 가고 있습니다.</p>
+
+<div class="progress">
+  <p class="meta">{{ total }}개 주제 중 글로 쓴 것 {{ written }}개, 공부한 것 {{ studied }}개, 공부 중인 것 {{ studying }}개</p>
+  <div class="progress-bar"><span style="width: {{ percent }}%"></span></div>
+  <p class="legend"><span><i class="on"></i>글로 썼음</span><span><i class="studied"></i>공부했음</span><span><i class="studying"></i>공부 중</span><span><i></i>아직</span></p>
+</div>
+
+<div class="roadmap">
+{% for group in site.data.roadmap %}
+  {% assign group_done = 0 %}
+  {% for topic in group.topics %}{% include topic-state.html topic=topic %}{% if state == 'written' or state == 'studied' %}{% assign group_done = group_done | plus: 1 %}{% endif %}{% endfor %}
+  <h2>{{ group.category }} <small>{{ group_done }} / {{ group.topics.size }}</small></h2>
+  <ul>
+  {% for topic in group.topics %}
+    {% include topic-state.html topic=topic %}
+    <li class="{% if state == 'written' %}done{% elsif state != 'none' %}{{ state }}{% endif %}">
+      {% if hit %}<a href="{{ hit.url | relative_url }}">{{ name }}</a>{% else %}{{ name }}{% endif %}
+      {% if state == 'studied' %}<span class="state">공부했음{% if topic.date %} {{ topic.date }}{% endif %}</span>{% elsif state == 'studying' %}<span class="state">공부 중</span>{% endif %}
+      {% if topic.note %}<span class="note">{{ topic.note }}</span>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+{% endfor %}
+</div>

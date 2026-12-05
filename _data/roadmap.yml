@@ -1,0 +1,67 @@
+# 로드맵 주제 목록. daily-study-bot 의 lib/topics.js 커리큘럼과 같은 순서다.
+#
+# 채우는 법 세 가지
+# 1) 글을 쓴다: 글 front matter 에 roadmap: "주제 문장" 을 그대로 적으면 자동으로 "글로 썼음"이 된다.
+# 2) 공부만 했다: 주제 한 줄을 아래처럼 바꾼다.
+#      - topic: "주제 문장"
+#        status: studied        # 공부 중이면 studying
+#        date: 2026.12.06       # 없어도 된다
+#        note: 한 줄 메모        # 없어도 된다
+# 3) 새 주제를 넣는다: 원하는 분야의 topics 아래에 - "새 주제" 한 줄을 추가한다.
+
+- category: "트랜잭션 · 격리"
+  topics:
+    - "트랜잭션 격리 수준 4단계 — 각각 무엇을 막나"
+    - "MVCC와 스냅숏 — REPEATABLE READ는 언제 사진을 찍나"
+    - "일반 조회 vs 잠금 조회(FOR UPDATE) — 왜 읽는 데이터가 다른가"
+    - "@Transactional 프록시 — 같은 클래스 안 호출이 무시되는 이유"
+    - "@Transactional 전파 — REQUIRED, REQUIRES_NEW, NOT_SUPPORTED"
+- category: "커넥션 풀"
+  topics:
+    - "커넥션 풀은 왜 필요한가 — HikariCP 기본 동작"
+    - "커넥션 풀 고갈 — 요청 하나가 커넥션 두 개를 쥐면 생기는 일"
+    - "풀 크기는 어떻게 정하나 — DB 최대 연결 수와의 관계"
+    - "OSIV와 커넥션 점유 시간"
+- category: "락 · 데드락 · 멱등성"
+  topics:
+    - "비관적 락 vs 낙관적 락 — 언제 무엇을 쓰나"
+    - "InnoDB 레코드 락, 갭 락, 넥스트키 락"
+    - "데드락 — 발생 조건과 잠금 순서 통일"
+    - "데드락 재시도 vs 원인 제거 — InnoDB 상태 출력 읽기"
+    - "멱등성 — 같은 요청이 두 번 와도 결과가 같게"
+    - "유니크 제약을 마지막 방어선으로 쓰기"
+- category: "부하 테스트 · 병목"
+  topics:
+    - "p50, p95, p99 — 평균 대신 백분위를 보는 이유"
+    - "k6 기본 — 가상 사용자, 단계적 증가, 임계값"
+    - "병목 찾기 — CPU 여유가 있는데 처리량이 평평하면"
+- category: "인증 · 보안"
+  topics:
+    - "JWT 구조와 검증 — audience는 왜 나누나"
+    - "리프레시 토큰 로테이션과 재사용 감지"
+    - "Spring Security 필터 체인과 권한 분리"
+- category: "메시징 · 시스템 연계"
+  topics:
+    - "Outbox 패턴 — 왜 테이블을 거쳐 발행하나"
+    - "RabbitMQ 기본 — 익스체인지, 큐, ack, 재시도와 DLQ"
+    - "Kafka 기본 — 토픽, 파티션, 컨슈머 그룹"
+    - "RabbitMQ vs Kafka — 언제 무엇을 쓰나"
+    - "누적값 vs 증분값 — 시스템 사이 데이터 계약"
+    - "upsert와 GREATEST 병합 — 중복과 순서 뒤바뀜에 안전하게"
+    - "Spring AOP와 세션 의존 — 세션 없는 진입점에서 깨지는 것"
+    - "WebSocket 기본 — HTTP와 차이, 서버가 여러 대일 때"
+- category: "캐시 · 배치"
+  topics:
+    - "Redis는 언제 쓰나 — 캐시, 세션, 분산 락"
+    - "Spring Batch 기본 — Job, Step, Chunk"
+- category: "아키텍처"
+  topics:
+    - "모듈러 모놀리스 vs MSA"
+    - "ArchUnit — 의존 방향을 빌드에서 강제하기"
+    - "SKIP LOCKED로 만드는 DB 잡 큐"
+    - "서킷브레이커 — 닫힘, 열림, 반열림"
+    - "헥사고날 아키텍처 — 포트와 어댑터"
+    - "DDD 기초 — 애그리거트와 도메인 경계"
+- category: "운영"
+  topics:
+    - "운영 모니터링 기초 — 무엇에 알람을 거나"

@@ -1,0 +1,25 @@
+# 글 분류. 위에서부터 화면에 나오는 순서다. 글의 category 에는 id 를 적는다. color 는 분류 색.
+- id: database
+  title: Database
+  lead: 트랜잭션, 잠금, 데드락
+  color: "#2B6FD6"
+- id: spring
+  title: Spring
+  lead: 트랜잭션 경계, 커넥션, AOP, 설정
+  color: "#1FA35A"
+- id: test
+  title: 테스트와 성능
+  lead: 부하 테스트, 병목, 검증
+  color: "#E8791E"
+- id: architecture
+  title: Architecture
+  lead: 모듈 경계, 장애 격리, 시스템 사이 계약
+  color: "#1AA3C8"
+- id: retro
+  title: 회고
+  lead: 디버깅, 인수인계, 일하는 방식
+  color: "#8E63B5"
+- id: ai
+  title: AI와 일하기
+  lead: AI와 같이 일하면서 겪은 것
+  color: "#D9364F"

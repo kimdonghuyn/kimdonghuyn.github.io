@@ -1,0 +1,13 @@
+---
+layout: default
+title: 글
+wide: true
+---
+<h1 class="page-title">글</h1>
+<p class="lead">일하면서 막혔던 것과 그걸 어떻게 풀었는지 적습니다. 숫자는 전부 개발 PC에서 잰 것이고 회사 코드나 고객 데이터는 없습니다.</p>
+<div class="map">
+{% for cat in site.data.categories %}
+  {% assign items = site.posts | where: 'category', cat.id | sort: 'order' %}
+  {% if items.size > 0 %}{% include line.html cat=cat items=items lead=true limit=5 %}{% endif %}
+{% endfor %}
+</div>

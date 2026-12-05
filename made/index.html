@@ -1,0 +1,25 @@
+---
+layout: default
+title: 만든 것
+---
+<h1 class="page-title">만든 것</h1>
+<p class="lead">그냥 만들어 본 것들입니다. 누르면 바로 써 볼 수 있는 곳으로 갑니다.</p>
+{% for group in site.data.made %}
+<section class="section" id="{{ group.group | slugify }}">
+  <div class="section-head"><h2>{{ group.group }}</h2><span class="meta">{{ group.lead }}</span></div>
+  {% if group.items.size > 0 %}
+  <ul class="tools">
+  {% for item in group.items %}
+    <li>
+      <h3>{% if item.url %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</h3>
+      <p>{{ item.summary }}</p>
+      {% if item.note %}<p class="meta">{{ item.note }}</p>{% endif %}
+      {% if item.install %}<pre><code>{{ item.install | strip }}</code></pre>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">아직 올린 것이 없습니다.</p>
+  {% endif %}
+</section>
+{% endfor %}

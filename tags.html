@@ -1,0 +1,15 @@
+---
+layout: default
+title: 태그
+permalink: /tags/
+---
+<h1 class="page-title">태그</h1>
+{% if site.tags.size == 0 %}<p class="empty">아직 글이 없습니다.</p>{% endif %}
+{% assign tags = site.tags | sort %}
+{% for tag in tags %}
+<section class="tag-group" id="{{ tag[0] | slugify }}">
+  <h2>#{{ tag[0] }} <span class="meta">{{ tag[1].size }}</span></h2>
+  {% assign tagged = tag[1] %}
+  {% include post-list.html posts=tagged %}
+</section>
+{% endfor %}

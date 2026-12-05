@@ -1,0 +1,30 @@
+title: 김동현 개발 기록
+description: 일하다 겪은 문제와 공부한 것을 적습니다.
+author: 김동현
+url: https://kimdonghuyn.github.io
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+permalink: /:year/:month/:day/:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

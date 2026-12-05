@@ -1,0 +1,33 @@
+# "만든 것" 페이지에 나오는 것들. 글이 아니라 바로 써 볼 수 있는 것들을 묶음별로 소개한다.
+# 항목을 추가하려면 해당 묶음의 items 아래에 같은 형식으로 하나 더 적는다.
+# install, note 는 없어도 된다. url 이 없으면 링크 없이 이름만 나온다. 묶음을 새로 만들려면 - group: 부터 적는다.
+- group: 앱
+  lead: 설치해서 쓰는 것들
+  items:
+    - title: 팀 펫
+      summary: 작업표시줄 위의 작은 동물들로 대화하는 팀 메신저입니다.
+      url: /team-pet/
+- group: Claude Code 플러그인
+  lead: 명령 두 줄로 설치합니다
+  items:
+    - title: weekly-report
+      summary: 한 주 동안 여러 프로젝트에서 한 일을 모아 주간 보고서를 만듭니다. git 커밋과 AI에게 실제로 요청한 문구, 직접 남긴 기록을 프로젝트별로 정리합니다. Codex CLI에서도 씁니다.
+      url: https://github.com/kimdonghuyn/weekly-report-plugin
+      install: |
+        /plugin marketplace add kimdonghuyn/weekly-report-plugin
+        /plugin install weekly-report@weekly-report-plugin
+    - title: mavis
+      summary: 종목 이름이나 티커를 주면 거시 환경, 섹터, 기술적 분석, 수급, 펀더멘털, 심리, 시나리오의 7단계로 분석 보고서를 씁니다.
+      url: https://github.com/kimdonghuyn/mavis-plugin
+      install: |
+        /plugin marketplace add kimdonghuyn/mavis-plugin
+        /plugin install mavis@mavis-plugin
+- group: AI 세팅
+  lead: Claude Code와 Codex를 어떻게 설정해서 쓰는지
+  items:
+    - title: dotfiles
+      summary: 어느 컴퓨터에서든 같은 AI 규칙과 권한으로 일하게 해 주는 설정 모음입니다. AI 공통 규칙 원본 하나를 Claude Code와 Codex가 같이 읽고, 권한 기본값(비밀 파일 읽기 금지, 강제 푸시 금지), 쓰는 플러그인 목록, 스킬을 설치 스크립트 한 번으로 맞춥니다. 맥과 윈도우 둘 다 됩니다.
+      note: 저장소는 아직 비공개입니다.
+    - title: ai-workstation
+      summary: 회사 윈도우 노트북을 AI 에이전트와 일하는 환경으로 맞추는 설정입니다. 개인 공통 규칙 위에 회사 규칙을 한 층 얹고, 폴더와 원격 서버를 보고 git 계정을 자동으로 고릅니다. 회사 노트와 개인 노트는 일부러 연동하지 않습니다.
+      note: 저장소는 아직 비공개입니다.
