@@ -23,3 +23,7 @@
   title: AI와 일하기
   lead: AI와 같이 일하면서 겪은 것
   color: "#D9364F"
+- id: seminar
+  title: 세미나와 밋업
+  lead: 가서 들은 것 중 가져온 것, 그걸 어떻게 적용했는지
+  color: "#C98A12"
