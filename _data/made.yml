@@ -22,12 +22,19 @@
       install: |
         /plugin marketplace add kimdonghuyn/mavis-plugin
         /plugin install mavis@mavis-plugin
+    - title: jigkit
+      summary: AI와 만든 프로젝트에 "끝났다"의 증거를 요구하는 도구입니다. 테스트가 통과해도 실제로 띄워 본 기록이 없으면 완료로 치지 않고, 배포 뒤에는 실제 사이트에서 핵심 동선을 다시 돌립니다. 지적받은 것을 기록해 두고 반복되면 규칙으로 올리는 칸도 있습니다.
+      url: https://github.com/kimdonghuyn/jigkit
+      install: |
+        /plugin marketplace add kimdonghuyn/jigkit
+        /plugin install jigkit@jigkit
 - group: AI 세팅
   lead: Claude Code와 Codex를 어떻게 설정해서 쓰는지
   items:
     - title: dotfiles
       summary: 어느 컴퓨터에서든 같은 AI 규칙과 권한으로 일하게 해 주는 설정 모음입니다. AI 공통 규칙 원본 하나를 Claude Code와 Codex가 같이 읽고, 권한 기본값(비밀 파일 읽기 금지, 강제 푸시 금지), 쓰는 플러그인 목록, 스킬을 설치 스크립트 한 번으로 맞춥니다. 맥과 윈도우 둘 다 됩니다.
-      note: 저장소는 아직 비공개입니다.
+      url: https://github.com/kimdonghuyn/dotfiles
     - title: ai-workstation
       summary: 회사 윈도우 노트북을 AI 에이전트와 일하는 환경으로 맞추는 설정입니다. 개인 공통 규칙 위에 회사 규칙을 한 층 얹고, 폴더와 원격 서버를 보고 git 계정을 자동으로 고릅니다. 회사 노트와 개인 노트는 일부러 연동하지 않습니다.
-      note: 저장소는 아직 비공개입니다.
+      url: /made/ai-workstation/
+      note: 저장소는 회사 서버 주소가 들어가서 비공개입니다. 이름을 누르면 어떻게 돼 있는지 그림으로 설명한 페이지로 갑니다.

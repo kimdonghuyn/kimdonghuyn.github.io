@@ -1,0 +1,159 @@
+---
+layout: default
+title: ai-workstation — 회사 노트북을 AI와 일하는 환경으로
+description: 회사 윈도우 노트북에 개인 공통 규칙 위에 회사 규칙을 한 층 얹고, 폴더로 git 계정을 나누고, 회사 노트와 개인 노트를 일부러 끊어 둔 구성입니다.
+---
+<style>
+.aw .fig { margin-top: 24px; padding: 20px 20px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.aw .fig svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+.aw .fig figcaption { margin-top: 10px; font-size: 13.5px; color: var(--weak); }
+.aw svg text { fill: var(--text); font-size: 13px; }
+.aw svg .t-sub { fill: var(--sub); font-size: 12px; }
+.aw svg .t-weak { fill: var(--weak); font-size: 11.5px; }
+.aw svg .t-head { font-weight: 600; font-size: 13.5px; }
+.aw svg .t-mono { font-family: var(--mono); font-size: 12px; }
+.aw svg .box { fill: var(--bg); stroke: var(--border); stroke-width: 1.2; }
+.aw svg .box-strong { fill: var(--bg); stroke: var(--text); stroke-width: 1.4; }
+.aw svg .box-dim { fill: none; stroke: var(--border); stroke-dasharray: 4 4; }
+.aw svg .ln { stroke: var(--text); stroke-width: 1.3; fill: none; }
+.aw svg .ln-dim { stroke: var(--weak); stroke-width: 1.2; fill: none; stroke-dasharray: 4 4; }
+.aw svg .cut { stroke: #D9364F; stroke-width: 2; }
+.aw svg .lane { fill: var(--surface); stroke: none; }
+.aw svg marker path { fill: var(--text); }
+.aw table { margin-top: 24px; width: 100%; border-collapse: collapse; font-size: 15px; }
+.aw th, .aw td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.aw th { font-weight: 600; font-size: 14px; color: var(--sub); }
+.aw ol.steps { margin-top: 16px; padding-left: 22px; }
+.aw ol.steps li + li { margin-top: 6px; }
+.aw .note { margin-top: 48px; padding: 16px 20px; border-left: 4px solid var(--border); background: var(--surface); color: var(--sub); font-size: 15.5px; }
+</style>
+<div class="aw">
+<h1 class="page-title">ai-workstation</h1>
+<p class="lead">회사 윈도우 노트북을 Claude Code·Codex와 일하는 환경으로 맞추는 설정입니다. 새 노트북에서 스크립트 한 번이면 같은 환경이 다시 생깁니다. 저장소는 회사 서버 주소와 계정이 들어가서 비공개이고, 여기엔 어떻게 돼 있는지만 적습니다. 맥 쪽 짝은 공개 저장소 <a href="https://github.com/kimdonghuyn/dotfiles">dotfiles</a>입니다.</p>
+
+<div class="prose">
+<h2>1. 규칙은 두 층, 원본은 각 한 곳</h2>
+<p>어느 컴퓨터에서든 같아야 하는 규칙(언어, 범위, 되돌리기 어려운 일은 확인)은 개인 저장소 dotfiles에 한 파일로 있습니다. 회사에서만 지킬 규칙(SI 프로젝트 절차, 고객 자료 취급, 납품 뒤 책임자)은 이 저장소에 한 파일로 있습니다. 두 AI가 그 둘을 같이 읽습니다.</p>
+</div>
+
+<figure class="fig" aria-label="규칙 두 층이 Claude Code와 Codex로 들어가는 그림">
+<svg viewBox="0 0 760 300" role="img">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z"/></marker></defs>
+  <!-- 원본 둘 -->
+  <rect class="box-strong" x="20" y="40" width="250" height="78" rx="6"/>
+  <text class="t-head" x="36" y="66">개인 공통층</text>
+  <text class="t-mono" x="36" y="88">dotfiles/AGENTS.md</text>
+  <text class="t-weak" x="36" y="106">어느 PC든 같음 · 공개 저장소</text>
+
+  <rect class="box-strong" x="20" y="150" width="250" height="78" rx="6"/>
+  <text class="t-head" x="36" y="176">회사층</text>
+  <text class="t-mono" x="36" y="198">ai-workstation/ai/AGENTS.md</text>
+  <text class="t-weak" x="36" y="216">이 저장소 · 회사 PC에서만</text>
+
+  <!-- Claude -->
+  <rect class="box" x="400" y="40" width="340" height="78" rx="6"/>
+  <text class="t-head" x="416" y="66">Claude Code</text>
+  <text class="t-mono" x="416" y="88">~/.claude/CLAUDE.md</text>
+  <text class="t-weak" x="416" y="106">두 파일을 순서대로 import. 원본을 바로 읽는다</text>
+
+  <!-- Codex -->
+  <rect class="box" x="400" y="150" width="340" height="78" rx="6"/>
+  <text class="t-head" x="416" y="176">Codex</text>
+  <text class="t-mono" x="416" y="198">~/.codex/AGENTS.md</text>
+  <text class="t-weak" x="416" y="216">import가 없어 setup이 둘을 이어 붙인 사본. 저장소 → 사본 한 방향</text>
+
+  <!-- 화살표 -->
+  <path class="ln" d="M270 70 C 330 70, 340 79, 400 79" marker-end="url(#ar)"/>
+  <path class="ln" d="M270 180 C 330 180, 340 92, 400 92" marker-end="url(#ar)"/>
+  <path class="ln-dim" d="M270 92 C 330 92, 340 185, 400 185" marker-end="url(#ar)"/>
+  <path class="ln-dim" d="M270 200 C 330 200, 340 198, 400 198" marker-end="url(#ar)"/>
+
+  <!-- 스킬 -->
+  <rect class="box-dim" x="20" y="252" width="720" height="34" rx="6"/>
+  <text class="t-sub" x="36" y="274">스킬도 같은 방식. 저장소의 skills/ 폴더 하나를 Claude와 Codex의 스킬 폴더에 정션으로 연결. 복사본이 없다.</text>
+</svg>
+<figcaption>실선은 import(원본을 직접 읽음), 점선은 setup 스크립트가 만드는 사본.</figcaption>
+</figure>
+
+<div class="prose">
+<h2>2. 폴더가 계정을 정하고, 노트는 끊어 둔다</h2>
+<p>회사 코드와 내 도구가 한 노트북에 있으니 커밋 계정이 섞이기 쉽습니다. 사람이 기억하지 않고 폴더가 정하게 했습니다. 회사 폴더에서는 회사 계정과 회사 git 서버, 내 도구 폴더에서는 개인 계정. 규칙 밖 폴더에서는 커밋이 막힙니다. 회사 노트는 이 PC에만 있고 개인 지식 노트와 연동하지 않습니다.</p>
+</div>
+
+<figure class="fig" aria-label="폴더별 git 계정과 노트 분리 그림">
+<svg viewBox="0 0 760 320" role="img">
+  <!-- 레인 -->
+  <rect class="lane" x="20" y="20" width="340" height="294" rx="8"/>
+  <rect class="lane" x="400" y="20" width="340" height="294" rx="8"/>
+  <text class="t-head" x="36" y="46">회사 노트북</text>
+  <text class="t-head" x="416" y="46">개인 (GitHub · 맥)</text>
+
+  <!-- 코드 폴더 -->
+  <rect class="box-strong" x="36" y="64" width="308" height="52" rx="6"/>
+  <text class="t-mono" x="50" y="86">C:\dev\work\</text>
+  <text class="t-sub" x="50" y="104">회사 저장소 · 회사 계정 · 회사 git 서버</text>
+
+  <rect class="box" x="36" y="128" width="308" height="52" rx="6"/>
+  <text class="t-mono" x="50" y="150">C:\dev\tools\</text>
+  <text class="t-sub" x="50" y="168">내 도구 · 개인 계정 (dotfiles, ai-workstation)</text>
+
+  <rect class="box-dim" x="36" y="192" width="308" height="36" rx="6"/>
+  <text class="t-weak" x="50" y="215">그 밖의 폴더: 커밋 차단 (계정이 정해지지 않아서)</text>
+
+  <!-- 노트 -->
+  <rect class="box-strong" x="36" y="246" width="308" height="52" rx="6"/>
+  <text class="t-mono" x="50" y="268">C:\notes\work\</text>
+  <text class="t-sub" x="50" y="286">회사 노트 · 이 PC에만 · 프로젝트별 결정사항·회의록</text>
+
+
+  <!-- 개인 쪽 -->
+  <rect class="box" x="416" y="128" width="308" height="52" rx="6"/>
+  <text class="t-sub" x="430" y="150">dotfiles · ai-workstation</text>
+  <text class="t-weak" x="430" y="168">설정만 오간다. 코드는 오가지 않는다</text>
+
+  <rect class="box" x="416" y="246" width="308" height="52" rx="6"/>
+  <text class="t-sub" x="430" y="268">brain (개인 지식 노트, 맥)</text>
+  <text class="t-weak" x="430" y="286">회사 노트와 연결 없음</text>
+
+
+  <!-- 연결/끊김 -->
+  <path class="ln" d="M344 154 L416 154" marker-end="url(#ar)" marker-start="url(#ar)"/>
+  <path class="ln-dim" d="M344 272 L416 272"/>
+  <path class="cut" d="M372 262 L388 282 M388 262 L372 282"/>
+</svg>
+<figcaption>설정은 오가고 코드와 노트는 오가지 않습니다. 회사 노트와 개인 노트 사이는 일부러 끊어 두었습니다.</figcaption>
+</figure>
+
+<div class="prose">
+<h2>3. setup.ps1이 하는 일</h2>
+<p>여러 번 돌려도 안전합니다. 있는 건 건드리지 않고, 바꾸는 파일은 백업하고, 내가 정한 값은 비어 있을 때만 채웁니다. 이메일과 회사 서버 주소는 처음 한 번 물어서 저장소 밖 파일에 둡니다.</p>
+</div>
+<ol class="steps">
+  <li><b>프로필</b> 회사 이름·이메일·git 서버, 개인 이름·이메일을 묻고 저장소 밖 파일에 둔다</li>
+  <li><b>프로그램</b> git, Node, Claude Code, Codex, Obsidian 같은 것을 winget으로</li>
+  <li><b>폴더</b> work · tools · playground · notes</li>
+  <li><b>윈도우 설정</b> 긴 경로 허용, 개발자 모드 같은 것</li>
+  <li><b>git</b> 폴더별 계정 전환(includeIf), 규칙 밖 폴더 커밋 차단</li>
+  <li><b>AI 지침</b> 개인 공통층 + 회사층을 Claude는 import로, Codex는 이어 붙인 사본으로</li>
+  <li><b>스킬</b> 저장소 폴더를 두 AI의 스킬 폴더에 연결</li>
+  <li><b>Claude Code</b> 권한 기본값(비밀 파일 읽기 금지, 강제 푸시 금지)과 플러그인</li>
+  <li><b>기록 도구</b> 작업 기록을 회사 노트 폴더에 연결</li>
+  <li><b>Codex</b> 설정과 지침 사본</li>
+  <li><b>노트 vault</b> 회사 노트 폴더 구조, 프로젝트별 결정사항 파일</li>
+  <li><b>점검</b> 실패 0건이어야 끝</li>
+</ol>
+
+<div class="prose">
+<h2>원칙과 구현</h2>
+</div>
+<table>
+  <tr><th style="width:38%">원칙</th><th>구현</th></tr>
+  <tr><td>규칙은 두 층, 원본은 각 한 곳</td><td>공통은 dotfiles, 회사는 이 저장소. 복사본은 setup이 만들고 손으로 고치지 않는다</td></tr>
+  <tr><td>회사·개인 분리는 사람이 아니라 설정이</td><td>폴더와 원격 서버를 보고 git 계정을 정한다. 규칙 밖 폴더는 커밋이 막힌다</td></tr>
+  <tr><td>내가 정한 값은 안 건드린다</td><td>Claude 설정, Obsidian 설정은 빈 값만 채운다. 바꾸는 파일은 백업</td></tr>
+  <tr><td>개인 정보는 저장소 밖</td><td>이메일과 회사 서버는 git에 안 올라가는 프로필 파일에. 프로그램·플러그인 목록만 저장소에</td></tr>
+  <tr><td>회사 노트와 개인 노트는 연동하지 않는다</td><td>회사 노트는 그 PC에만 있다. 개인 노트 vault와 연결하는 설정이 없다</td></tr>
+</table>
+
+<p class="note">맥 쪽은 <a href="https://github.com/kimdonghuyn/dotfiles">dotfiles</a>가 같은 역할을 합니다. 회사 노트북이 바뀌어도 이 저장소를 받아 스크립트 한 번 돌리면 같은 환경이 됩니다. 지금까지 두 번 그렇게 했고, 두 번째는 한글이 깨져 실패한 스크립트에 BOM 한 줄을 넣는 것으로 끝났습니다.</p>
+</div>
