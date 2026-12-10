@@ -31,6 +31,9 @@
 - group: AI 세팅
   lead: Claude Code와 Codex를 어떻게 설정해서 쓰는지
   items:
+    - title: 지적 한 번이 규칙이 되기까지
+      summary: AI에게 한 지적이 기록을 거쳐 규칙과 훅이 되는 길, 에이전트에게 맡긴 태스크가 "완료"가 되는 길, jigkit에서 거절이 규칙 후보가 되는 길. 세 흐름을 상자로 그렸고 색은 누가 그 칸을 맡는지입니다.
+      url: /made/ai-loops/
     - title: dotfiles
       summary: 어느 컴퓨터에서든 같은 AI 규칙과 권한으로 일하게 해 주는 설정 모음입니다. AI 공통 규칙 원본 하나를 Claude Code와 Codex가 같이 읽고, 권한 기본값(비밀 파일 읽기 금지, 강제 푸시 금지), 쓰는 플러그인 목록, 스킬을 설치 스크립트 한 번으로 맞춥니다. 맥과 윈도우 둘 다 됩니다.
       url: https://github.com/kimdonghuyn/dotfiles
