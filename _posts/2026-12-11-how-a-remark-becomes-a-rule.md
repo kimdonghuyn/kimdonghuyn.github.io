@@ -1,9 +1,14 @@
 ---
-layout: default
-title: 지적 한 번이 규칙이 되기까지 — 내 AI 세팅의 세 흐름
-description: AI에게 한 지적이 기록을 거쳐 규칙과 훅이 되는 길, 에이전트 파이프라인에서 태스크 하나가 완료되기까지, jigkit에서 거절이 규칙 후보가 되는 길. 색은 그 칸을 누가 맡는지입니다.
+title: "지적 한 번이 규칙이 되기까지 — 내 AI 세팅의 세 흐름"
+date: 2026-12-11 00:50:00 +0900
+category: ai
+order: 3
+summary: "AI에게 한 지적이 기록을 거쳐 규칙과 훅이 되는 길, 에이전트에게 맡긴 태스크가 완료가 되는 길, jigkit에서 거절이 규칙 후보가 되는 길. 상자로 그렸고 색은 누가 그 칸을 맡는지입니다."
+tags: [Claude Code, 하네스, 에이전트]
+redirect_from: /made/ai-loops/
 ---
 <style>
+.lp .lp-lead { font-size: 17px; color: var(--sub); }
 .lp .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; font-size: 13.5px; color: var(--sub); }
 .lp .legend span::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid var(--border); }
 .lp .l-ai::before { background: var(--c-ai); } .lp .l-human::before { background: var(--c-human); } .lp .l-ok::before { background: var(--c-ok); } .lp .l-stop::before { background: var(--c-stop); }
@@ -35,8 +40,7 @@ description: AI에게 한 지적이 기록을 거쳐 규칙과 훅이 되는 길
 .lp p.body { margin-top: 12px; color: var(--sub); font-size: 15.5px; line-height: 1.7; max-width: 44em; }
 </style>
 <div class="lp">
-<h1 class="page-title">지적 한 번이 규칙이 되기까지</h1>
-<p class="lead">AI와 일하면서 "이건 이렇게 하지 마"라고 한 말이 어디로 가는지, 에이전트에게 맡긴 태스크가 어떻게 "완료"가 되는지를 상자로 그렸습니다. 세 흐름 모두 실제 파일과 명령 그대로이고, 색은 그 칸을 누가 맡는지입니다.</p>
+<p class="lp-lead">AI와 일하면서 "이건 이렇게 하지 마"라고 한 말이 어디로 가는지, 에이전트에게 맡긴 태스크가 어떻게 "완료"가 되는지를 상자로 그렸습니다. 세 흐름 모두 실제 파일과 명령 그대로이고, 색은 그 칸을 누가 맡는지입니다.</p>
 <div class="legend"><span class="l-ai">AI·코드가 한다</span><span class="l-human">사람이 정한다</span><span class="l-ok">통과</span><span class="l-stop">막힘·멈춤</span></div>
 
 <span class="eyebrow">원칙</span>
