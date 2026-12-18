@@ -72,15 +72,17 @@ var pill=document.createElement('button');pill.type='button';pill.className='fpi
 pill.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>틀린 곳 알리기';
 document.body.appendChild(pill);
 
-// 첫 화면 명예의 전당: 알리기 단추를 켜고, 승인된 합격 소식이 있으면 회차별로 적는다
+// 첫 화면 명예의 전당: 알리기 단추를 켜고, 승인된 합격 소식이 있으면 명패로 바꾼다. 4명부터는 옆으로 흘러간다
 var box=document.querySelector('[data-hall]');
 if(box){var cta=box.querySelector('[data-hall-cta]');if(cta)cta.hidden=false;
 fetch(base+'hall').then(function(r){return r.ok?r.json():null}).then(function(j){
- if(!j||!j.list||!j.list.length)return;var out=box.querySelector('[data-hall-list]'),ols={};
- j.list.forEach(function(x){var m=/^(.*) (필기 합격|최종 합격)$/.exec(x.exam)||[0,'',x.exam],r=m[1]||'기타';
-  if(!ols[r]){var h=document.createElement('h3');h.textContent=r;out.appendChild(h);ols[r]=document.createElement('ol');out.appendChild(ols[r])}
-  var li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');
-  b.textContent=x.name;sp.textContent=m[2];if(m[2]==='최종 합격')sp.className='f';li.appendChild(b);li.appendChild(sp);
-  if(x.msg){var q=document.createElement('q');q.textContent=x.msg;li.appendChild(q)}ols[r].appendChild(li)});
- box.querySelector('[data-hall-empty]').hidden=true}).catch(function(){})}
+ if(!j||!j.list||!j.list.length)return;var tr=box.querySelector('[data-hall-track]'),half=document.createElement('div');half.className='hhalf';
+ j.list.forEach(function(x){var pl=document.createElement('div'),b=document.createElement('b'),sp=document.createElement('span');pl.className='pl';
+  b.textContent=x.name;sp.textContent=x.exam;if(x.exam.indexOf('최종')>=0)sp.className='f';pl.appendChild(b);pl.appendChild(sp);
+  if(x.msg){var q=document.createElement('q');q.textContent=x.msg;pl.appendChild(q)}half.appendChild(pl)});
+ tr.innerHTML='';tr.appendChild(half);
+ if(j.list.length>=4){var cp=half.cloneNode(true);cp.setAttribute('aria-hidden','true');tr.appendChild(cp);tr.style.setProperty('--d',Math.max(24,j.list.length*5)+'s')}
+ else tr.classList.add('still');
+ box.querySelector('[data-hall-empty]').hidden=true;
+ var c=box.querySelector('[data-hall-count]');c.innerHTML='여기서 준비해 합격한 분 <b>'+j.list.length+'</b>명';c.hidden=false}).catch(function(){})}
 })();
