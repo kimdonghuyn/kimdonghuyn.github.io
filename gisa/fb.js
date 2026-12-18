@@ -19,11 +19,17 @@ var css='.fbar{max-width:1000px;margin:0 auto;padding:18px 18px 40px;display:fle
 +'dialog.fb .act button[type=submit]{background:var(--acc,#2459c4);border-color:var(--acc,#2459c4);color:#fff}'
 +'dialog.fb .act button:disabled{opacity:.6;cursor:default}'
 +'dialog.fb :focus-visible{outline:3px solid var(--acc,#2459c4);outline-offset:2px}'
-+'@media print{.fbar{display:none}}';
++'.fpill{position:fixed;right:14px;bottom:14px;z-index:50;display:inline-flex;gap:7px;align-items:center;min-height:46px;padding:9px 16px;border-radius:999px;border:1px solid var(--acc,#2459c4);background:var(--bg,#fff);color:var(--acc,#2459c4);font:700 15px/1.2 "Noto Sans KR",system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(15,30,60,.22)}'
++'.fpill:hover{background:var(--acc,#2459c4);color:#fff}.fpill:focus-visible{outline:3px solid var(--acc,#2459c4);outline-offset:2px}'
++'body .rp{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;min-height:40px;padding:7px 12px;border-radius:8px;border:1px solid var(--line,#e1e5ec);background:var(--bg,#fff);color:var(--mute,#555d6b);font:inherit;font-size:14px;font-weight:700;cursor:pointer}'
++'body .rp:hover{border-color:var(--acc,#2459c4);color:var(--acc,#2459c4)}'
++'body{padding-bottom:64px}'
++'@media print{.fbar,.fpill,body .rp{display:none}}';
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
 
 // 문제은행에서 지금 풀고 있는 문제 번호(있을 때만). 문제은행이 body 에 적어 둔다.
-function curQ(){var d=document.body.dataset;return d.view==='quiz'&&d.q?d.q:''}
+var pickQ='';
+function curQ(){var d=document.body.dataset;return pickQ||(d.view==='quiz'&&d.q?d.q:'')}
 function page(){return location.pathname+location.hash.slice(0,60)}
 
 var FORMS={
@@ -58,9 +64,13 @@ function open(kind){
 }
 
 var bar=document.createElement('footer');bar.className='fbar';
-bar.innerHTML='<button type="button" data-k="report">틀린 곳 알리기</button><button type="button" data-k="hall">합격 소식 알리기</button>';
-document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button[data-k]');if(t&&FORMS[t.getAttribute('data-k')])open(t.getAttribute('data-k'))});
+bar.innerHTML='<button type="button" data-k="hall">합격 소식 알리기</button>';
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button[data-k]');if(t&&FORMS[t.getAttribute('data-k')]){pickQ=t.getAttribute('data-q')||'';open(t.getAttribute('data-k'))}});
 document.body.appendChild(bar);
+// 어느 화면에서든 보이는 제보 단추
+var pill=document.createElement('button');pill.type='button';pill.className='fpill';pill.setAttribute('data-k','report');
+pill.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>틀린 곳 알리기';
+document.body.appendChild(pill);
 
 // 첫 화면 명예의 전당: 알리기 단추를 켜고, 승인된 합격 소식이 있으면 회차별로 적는다
 var box=document.querySelector('[data-hall]');
