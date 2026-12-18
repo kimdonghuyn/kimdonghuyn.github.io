@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>정보처리기사 필기 개념 정리 학습 노트 (2027 개정 4과목)</title>
-<meta name="description" content="정보처리기사 필기(2027 개정 4과목)와 실기 대비 개념 정리 노트. 과목별 핵심 개념, 도식, 시험 직전 암기 체크리스트.">
+<meta name="description" content="정보처리기사 필기(2027 개정 4과목) 개념 정리 노트. 과목별 핵심 개념, 도식, 시험 직전 암기 체크리스트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,7 +71,10 @@ figure.dg svg{display:block;width:100%;min-width:600px;height:auto}
 .glhide td.ans:not(.show){position:relative;color:transparent;background:var(--card);cursor:pointer;user-select:none}
 .glhide td.ans:not(.show)::after{content:"눌러서 보기";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-size:13px}
 table.gl td:first-child{width:62%}
-@media print{.try,.cp,.glbar{display:none}}
+@media print{.try,.cp,.glbar,.rn{display:none}}
+[hidden]{display:none!important}
+header.top a[aria-current]{background:#fff;color:var(--acc)}
+.runbtn{min-height:40px;padding:8px 14px;border:1px solid var(--acc);border-radius:8px;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .tb{background:rgba(0,0,0,.18);border:0;border-radius:8px;padding:8px 14px;min-height:40px;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 @media (max-width:820px){.lay{grid-template-columns:1fr;gap:8px}nav.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:8px;padding:12px}}
@@ -81,13 +84,12 @@ figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 <script>try{var t=localStorage.getItem('jpc-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><p class="t">정보처리기사 학습 노트</p><span style="display:flex;gap:8px"><a href="../">문제은행</a><a href="../note.pdf">PDF로 받기</a><button type="button" id="themeBtn" class="tb" style="padding:8px 10px;display:inline-flex;align-items:center;cursor:pointer"></button></span></div></header>
+<header class="top"><div class="wrap"><p class="t">정보처리기사 필기 노트</p><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="../note/" aria-current="page">필기 노트</a><a href="../silgi/">실기 노트</a><a href="../">문제은행</a><a href="../run/">코드 실행</a><a href="../note.pdf">PDF</a><button type="button" id="themeBtn" class="tb" style="padding:8px 10px;display:inline-flex;align-items:center;cursor:pointer"></button></span></div></header>
 <div class="wrap lay">
-<nav class="toc" aria-label="목차"><strong>목차</strong><ol><li><a href="#시험-개요와-준비-전략">시험 개요와 준비 전략</a></li><li><a href="#최단기-합격-로드맵-필기-실기">최단기 합격 로드맵 (필기 + 실기)</a></li><li><a href="#1과목-소프트웨어-개발">1과목 소프트웨어 개발</a></li><li><a href="#2과목-데이터베이스-구축">2과목 데이터베이스 구축</a></li><li><a href="#3과목-프로그래밍-언어-활용">3과목 프로그래밍 언어 활용</a></li><li><a href="#4과목-정보시스템-구축관리">4과목 정보시스템 구축관리</a></li><li><a href="#출제기준-보충-개념">출제기준 보충 개념</a></li><li><a href="#실기-대비-노트">실기 대비 노트</a></li><li><a href="#최근-실기-기출-경향-보충-20252026">최근 실기 기출 경향 보충 (2025~2026)</a></li><li><a href="#문제은행-보기-용어-정리">문제은행 보기 용어 정리</a></li><li><a href="#시험-직전-암기-체크리스트">시험 직전 암기 체크리스트</a></li></ol></nav>
+<nav class="toc" aria-label="목차"><strong>목차</strong><ol><li><a href="#시험-개요와-준비-전략">시험 개요와 준비 전략</a></li><li><a href="#최단기-합격-로드맵-필기-실기">최단기 합격 로드맵 (필기 + 실기)</a></li><li><a href="#1과목-소프트웨어-개발">1과목 소프트웨어 개발</a></li><li><a href="#2과목-데이터베이스-구축">2과목 데이터베이스 구축</a></li><li><a href="#3과목-프로그래밍-언어-활용">3과목 프로그래밍 언어 활용</a></li><li><a href="#4과목-정보시스템-구축관리">4과목 정보시스템 구축관리</a></li><li><a href="#출제기준-보충-개념">출제기준 보충 개념</a></li><li><a href="#문제은행-보기-용어-정리">문제은행 보기 용어 정리</a></li><li><a href="#시험-직전-암기-체크리스트">시험 직전 암기 체크리스트</a></li></ol></nav>
 <main>
 <h1>정보처리기사 필기 개념 정리 학습 노트 (2027 개정 4과목)</h1>
 <p class="date">2026-12-18</p>
-
 <h2 id="시험-개요와-준비-전략">시험 개요와 준비 전략</h2>
 <p>2027년 1회 필기부터 시험이 <strong>4과목 80문항, 2시간</strong>으로 바뀝니다. 기존 &#39;소프트웨어 설계&#39;는 &#39;소프트웨어 개발&#39;에 통합되었고, 새 출제기준은 2027.1.1~2029.12.31에 적용됩니다. 합격 기준은 그대로 과목당 40점(20문항 중 8개) 이상, 전체 평균 60점(80문항 중 48개) 이상입니다.</p>
 <div class="tw"><table><thead><tr><th>과목</th><th>문항</th><th>핵심 범위</th></tr></thead><tbody><tr><td>1. 소프트웨어 개발</td><td>20</td><td>요구사항, UML, UI, 객체지향·디자인 패턴, 인터페이스, 개발 방법론, 테스트, 형상관리</td></tr><tr><td>2. 데이터베이스 구축</td><td>20</td><td>SQL(DDL·DML·DCL), 관계 모델, 정규화, 트랜잭션, 물리 설계, 데이터 전환</td></tr><tr><td>3. 프로그래밍 언어 활용</td><td>20</td><td>C·Java·Python 문법, 자료구조, 운영체제, 네트워크(OSI·TCP/IP)</td></tr><tr><td>4. 정보시스템 구축관리</td><td>20</td><td>신기술 용어, 시큐어 코딩, 암호화, 공격 기법, 시스템 보안</td></tr></tbody></table></div>
@@ -254,360 +256,7 @@ figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 <ul><li><p><strong>보안 관리체계</strong>: ISMS-P(국내 정보보호 및 개인정보보호 관리체계 인증), ISO/IEC 27001(국제 정보보안 관리체계), CC(공통평가기준, 보안 제품 평가)</p></li><li><p><strong>보안 아키텍처</strong>: 보안 요소(사람·프로세스·기술)와 계층별 통제를 구조화한 체계. <strong>심층 방어</strong>: 여러 계층에 보안 대책을 겹쳐 적용</p></li><li><p><strong>서버 접근통제</strong>: TCP Wrapper(/etc/hosts.allow, /etc/hosts.deny로 IP 기반 제어), 불필요한 서비스 중지, 패스워드 정책, root 원격 접속 제한</p></li><li><p><strong>시스템 하드닝</strong>: 불필요한 기능·계정 제거로 공격 표면 축소</p></li><li><p><strong>취약점 분석</strong>: 자산 식별 → 취약점 점검 → 위험 평가 → 대책 수립. CVE(공개된 취약점 고유 번호), CVSS(취약점 심각도 점수), CWE(소프트웨어 약점 분류). 모의 해킹(침투 테스트)</p></li><li><p><strong>로그 분석</strong>: 리눅스 /var/log(messages, secure: 인증 로그, xferlog: FTP), 명령 <code>last</code>(wtmp 조회), <code>lastb</code>(btmp 조회), <code>who</code>(utmp 조회). Windows: 이벤트 뷰어(응용 프로그램·보안·시스템 로그)</p></li><li><p><strong>보안 솔루션 추가</strong>: WAF(웹 방화벽, SQL 삽입·XSS 차단), UTM(방화벽·IPS·VPN 등을 하나로 통합), 스팸 차단, 안티바이러스, 보안 USB, DRM, PMS(패치 관리)</p></li><li><p><strong>공격 추가</strong>: 패스워드 크래킹(무차별 대입·사전 공격·레인보 테이블), 포트 스캐닝, 봇넷(감염된 좀비 PC 네트워크), 스피어 피싱(특정인 대상), 제로클릭, 사회공학(신뢰를 이용한 속임수), 크리덴셜 스터핑(유출된 계정으로 다른 사이트 대입), HTTP GET Flooding, Slowloris(HTTP 헤더를 느리게 보내 연결 점유)</p></li></ul>
 <p><strong>IT 프로젝트 관리 추가</strong></p>
 <ul><li><p><strong>WBS</strong>: 프로젝트 작업을 계층적으로 분해한 구조</p></li><li><p><strong>산출물·품질 관리</strong>: 품질 계획 → 품질 보증 → 품질 통제. 검토 기법: 워크스루(사전 배포 후 짧은 검토 회의), 인스펙션(전문가가 산출물을 엄격히 검사)</p></li><li><p><strong>서비스 수준 협약(SLA)</strong>: 서비스 제공자와 사용자가 품질 수준을 합의한 문서</p></li><li><p><strong>정보시스템 감리</strong>: 제3자가 정보시스템 구축·운영을 점검</p></li><li><p><strong>소프트웨어 개발 프레임워크</strong>: 전자정부 표준프레임워크(Spring 기반 국내 공공 표준), 스트러츠, 닷넷</p></li></ul>
-<p><strong>보안 추가</strong></p><ul><li><p><strong>Secure OS(보안 운영체제)</strong>: 운영체제 커널에 보안 기능(보안 커널)을 더한 것. 참조 모니터가 모든 접근을 검사하며, 참조 모니터의 3가지 특징은 격리성(Isolation), 검증 가능성(Verifiability), 완전성(Completeness). 보안 기능: 식별과 인증, 임의·강제 접근 통제, 객체 재사용 보호, 완전한 조정, 신뢰 경로, 감사 기록</p></li><li><p><strong>블루투스 공격</strong>: 블루재킹(스팸 메시지를 뿌림) / 블루스나핑(취약점으로 장비의 파일에 접근) / 블루버그(연결 관리의 약점을 이용해 원격 조종) / 블루프린팅(공격할 장치를 검색)</p></li><li><p><strong>네트워크 공격 추가</strong>: 스위치 재밍(MAC 주소 테이블을 넘치게 해 스위치가 허브처럼 동작하게 함) / ARP 스푸핑(가짜 ARP 응답으로 MAC 주소를 속임) / Evil Twin(정상 AP처럼 꾸민 가짜 무선 AP) / 스턱스넷(산업 제어 시스템을 노린 웜) / 그레이웨어(악성은 아니지만 사용자에게 불편을 주는 프로그램)</p></li><li><p><strong>도구와 단체</strong>: OWASP(웹 취약점을 연구하는 비영리 단체, 10대 취약점 발표) / nmap(포트 스캔 도구) / tcpdump·Wireshark(패킷 수집·분석) / DPI(패킷의 내용까지 검사하는 기술)</p></li><li><p><strong>양자 암호 키 분배(QKD)</strong>: 양자의 성질을 이용해 비밀키를 나눠 갖는 기술. 도청하면 양자 상태가 바뀌어 들킴</p></li><li><p><strong>시큐어 코딩: 보안 기능</strong>: 적절한 인증 없이 중요 기능 허용, 부적절한 인가, 취약한 암호화 알고리즘 사용, 하드코드된 비밀번호, 중요 정보의 평문 저장·전송</p></li><li><p><strong>시큐어 코딩: 에러 처리</strong>: 오류 메시지를 통한 정보 노출, 오류 상황 대응 부재, 부적절한 예외 처리</p></li><li><p><strong>시큐어 코딩: 캡슐화</strong>: 데이터와 기능을 충분히 감추지 않아 생기는 약점. 잘못된 세션에 의한 정보 노출, 제거되지 않고 남은 디버그 코드, 시스템 데이터 정보 노출, public 메서드가 private 배열을 그대로 반환, private 배열에 public 데이터 할당</p></li><li><p><strong>시큐어 코딩: API 오용</strong>: DNS 조회(lookup) 결과에 의존한 보안 결정, 취약한 API 사용</p></li><li><p><strong>SW 개발 보안 관련 법과 기관</strong>: 개인정보 보호법, 정보통신망법, 신용정보법 / 행정안전부(정책 총괄), 한국인터넷진흥원 KISA(가이드 개발·교육)</p></li></ul><p><strong>신기술 용어 추가 2</strong></p><div class="tw"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>N-Screen</td><td>하나의 콘텐츠를 여러 기기(TV, PC, 휴대폰)에서 이어서 이용</td></tr><tr><td>스마트 그리드</td><td>전력망에 정보 기술을 더해 공급자와 소비자가 실시간으로 정보를 주고받는 지능형 전력망</td></tr><tr><td>Zing</td><td>10cm 이내 거리에서 초고속으로 데이터를 주고받는 근접 무선 통신</td></tr><tr><td>BLE</td><td>저전력 블루투스</td></tr><tr><td>WDM</td><td>파장이 다른 여러 빛을 한 광섬유에 실어 보내는 파장 분할 다중화</td></tr><tr><td>트러스트존(TrustZone)</td><td>프로세서 안에 일반 구역과 보안 구역을 나눠 두는 하드웨어 보안 기술</td></tr><tr><td>타이포스쿼팅</td><td>주소를 잘못 입력하는 실수를 노려 비슷한 도메인을 미리 등록해 두는 것</td></tr><tr><td>Tajo</td><td>하둡 기반의 분산 데이터 웨어하우스</td></tr><tr><td>OpenStack</td><td>클라우드 인프라(IaaS)를 구축하는 오픈소스</td></tr><tr><td>PaaS-TA</td><td>국내에서 개발한 개방형 클라우드 플랫폼</td></tr><tr><td>Scrapy</td><td>파이썬 기반 웹 크롤링 프레임워크</td></tr><tr><td>TensorFlow</td><td>구글이 만든 기계 학습 오픈소스 라이브러리</td></tr></tbody></table></div><p><strong>프로젝트 관리 계산</strong></p><p><strong>임계 경로</strong>는 시작에서 끝까지 가는 모든 경로의 소요일을 더해 가장 긴 것을 고릅니다.</p><figure class="dg"><div class="dgw"><svg viewBox="0 0 670 226" role="img" aria-label="임계 경로 예시 그래프" xmlns="http://www.w3.org/2000/svg"><defs><marker id="cpa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fm"/></marker><marker id="cpb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fa"/></marker></defs><line x1="80.3" y1="111.6" x2="207.8" y2="59.1" class="ln" marker-end="url(#cpa)"/><text x="149.4" y="103.3" text-anchor="middle" class="s">A 3일</text><line x1="80.3" y1="128.4" x2="207.8" y2="180.9" class="ac" marker-end="url(#cpb)"/><text x="138.7" y="172.6" text-anchor="middle" class="b">B 2일</text><line x1="250.6" y1="57.6" x2="397.5" y2="111.7" class="ln" marker-end="url(#cpa)"/><text x="319.2" y="102.8" text-anchor="middle" class="s">C 4일</text><line x1="250.6" y1="182.4" x2="397.5" y2="128.3" class="ac" marker-end="url(#cpb)"/><text x="328.9" y="173.5" text-anchor="middle" class="b">D 6일</text><line x1="251.9" y1="47.5" x2="396.2" y2="30.8" class="ln" marker-end="url(#cpa)"/><text x="325.6" y="58.0" text-anchor="middle" class="s">E 6일</text><line x1="442.0" y1="120.0" x2="586.0" y2="120.0" class="ac" marker-end="url(#cpb)"/><text x="514.0" y="139.0" text-anchor="middle" class="b">F 3일</text><line x1="439.8" y1="37.6" x2="588.4" y2="109.5" class="ln" marker-end="url(#cpa)"/><text x="508.0" y="91.2" text-anchor="middle" class="s">G 1일</text><circle cx="60" cy="120" r="20" class="bx"/><text x="60" y="125" text-anchor="middle" class="b">1</text><circle cx="230" cy="50" r="20" class="bx"/><text x="230" y="55" text-anchor="middle" class="b">2</text><circle cx="230" cy="190" r="20" class="bx"/><text x="230" y="195" text-anchor="middle" class="b">3</text><circle cx="420" cy="120" r="20" class="bx"/><text x="420" y="125" text-anchor="middle" class="b">4</text><circle cx="420" cy="28" r="20" class="bx"/><text x="420" y="33" text-anchor="middle" class="b">5</text><circle cx="610" cy="120" r="20" class="bx"/><text x="610" y="125" text-anchor="middle" class="b">6</text></svg></div><figcaption>경로별 소요일: B→D→F = 11일 / A→E→G = 10일 / A→C→F = 10일 · 가장 긴 경로(파란 선)가 임계 경로이고 그 길이가 전체 기간입니다</figcaption></figure><p>위 예에서 전체 기간은 11일입니다. 임계 경로 위의 작업이 하루 늦어지면 전체가 하루 늦어집니다.</p><ul><li><p><strong>가용도 계산 예</strong>: MTTF 90시간, MTTR 10시간이면 MTBF = 100시간, 가용도 = 90 ÷ 100 = 90%</p></li></ul><h2 id="실기-대비-노트">실기 대비 노트</h2><p class="solve"><a href="../?t=s">실기 문제 풀기</a></p>
-<p>실기는 필답형 20문항, 2시간 30분, 100점 만점에 60점 이상이면 합격입니다. 보기가 없고 부분 점수가 거의 없으므로, 답을 <strong>정확한 철자와 형식으로 직접 쓰는 연습</strong>이 합격을 가릅니다. 최근 경향은 코드 출력값 문제가 절반 가까이, SQL이 몇 문제, 나머지가 이론 단답형입니다.</p>
-<h3 id="코드-따라가기-방법">코드 따라가기 방법</h3>
-<p>코드 문제는 머리로 풀지 말고 <strong>변수 표</strong>를 그려 한 줄씩 값을 적습니다. 반복문은 회차마다 한 행씩 씁니다.</p>
-<pre><code>int i, s = 0;
-for (i = 1; i &lt;= 5; i += 2) s += i;
-
-회차 | i | 조건 i&lt;=5 | s
-1    | 1 | 참        | 1
-2    | 3 | 참        | 4
-3    | 5 | 참        | 9
-끝   | 7 | 거짓      | 9   → 출력 9</code></pre>
-<h3 id="c-언어-단골-함정">C 언어 단골 함정</h3>
-<ul><li><p><strong>포인터와 배열</strong>: <code>arr[i] == *(arr + i)</code>, <code>p = arr + 1</code>이면 <code>p[0]</code>은 <code>arr[1]</code>. 이중 포인터 <code>**pp</code>는 최종 변수 자체</p></li><li><p><strong>Call by Reference</strong>: 주소(<code>&amp;x</code>)를 넘기면 함수 안의 변경이 원래 변수에 반영, 값을 넘기면 반영 안 됨</p></li><li><p><strong>문자열</strong>: 끝에 <code>&#39;\0&#39;</code>이 있음. <code>strlen</code>은 <code>&#39;\0&#39;</code> 제외 길이, <code>sizeof</code>는 포함 크기</p></li><li><p><strong>static 변수</strong>: 처음 한 번만 초기화되고 함수가 끝나도 값 유지</p></li><li><p><strong>switch</strong>: break가 없으면 아래 case로 계속 실행(fall-through)</p></li><li><p><strong>정수 연산</strong>: <code>7 / 2 = 3</code>, <code>7 % 2 = 1</code>, 정수끼리 나누면 소수점 버림</p></li><li><p><strong>증감 연산자</strong>: <code>a++</code>는 쓰고 나서 증가, <code>++a</code>는 증가하고 나서 사용</p></li><li><p><strong>재귀</strong>: 호출을 트리로 그리고, 가장 깊은 호출부터 값을 돌려받으며 계산</p></li><li><p><strong>구조체</strong>: <code>p-&gt;name</code>은 <code>(*p).name</code>과 같음</p></li><li><p><strong>2차원 배열</strong>: <code>m[i][j]</code>에서 i가 행, j가 열. 대각선은 <code>m[i][i]</code>, 반대 대각선은 <code>m[i][n-1-i]</code></p></li></ul>
-<p><strong>예제로 익히기</strong> · 출력을 먼저 적고 확인을 누른 뒤 풀이를 펴 보세요.</p><div class="ex" data-out="20 40 31"><p><strong>예제 1 · 포인터와 배열</strong></p><pre><code>#include &lt;stdio.h&gt;
-int main() {
-    int a[5] = {10, 20, 30, 40, 50};
-    int *p = a + 1;
-    printf(&quot;%d %d %d&quot;, *p, p[2], *(p + 1) + 1);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>p = a + 1</code> 이므로 p는 <code>a[1]</code>(20)을 가리킵니다.</p></li><li><p><code>p[2]</code>는 p에서 두 칸 뒤, 곧 <code>a[3]</code>이라 40입니다.</p></li><li><p><code>*(p + 1) + 1</code>은 <code>a[2]</code>의 값 30을 꺼낸 뒤 1을 더해 31입니다. 괄호 밖의 +1은 주소가 아니라 값에 더합니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>20 40 31</code></p></details></div><div class="ex" data-out="1 11"><p><strong>예제 2 · 값 전달과 주소 전달</strong></p><pre><code>#include &lt;stdio.h&gt;
-void f(int x, int *y) {
-    x += 10;
-    *y += 10;
-}
-int main() {
-    int a = 1, b = 1;
-    f(a, &amp;b);
-    printf(&quot;%d %d&quot;, a, b);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>a</code>는 값만 복사되어 x로 들어갑니다. x를 바꿔도 a는 그대로 1입니다.</p></li><li><p><code>&amp;b</code>는 b의 주소입니다. <code>*y += 10</code>은 그 주소에 있는 b 자체를 바꿔 11이 됩니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>1 11</code></p></details></div><div class="ex" data-out="5 6 e lo"><p><strong>예제 3 · 문자열 길이와 크기</strong></p><pre><code>#include &lt;stdio.h&gt;
-#include &lt;string.h&gt;
-int main() {
-    char s[] = &quot;hello&quot;;
-    char *p = s + 1;
-    printf(&quot;%d %d %c %s&quot;, (int)strlen(s), (int)sizeof(s), *p, p + 2);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>strlen</code>은 끝의 널 문자를 빼고 세어 5입니다.</p></li><li><p><code>sizeof(s)</code>는 널 문자까지 포함한 배열 크기라 6입니다.</p></li><li><p><code>*p</code>는 <code>s[1]</code>인 e입니다.</p></li><li><p><code>%s</code>에 <code>p + 2</code>를 주면 <code>s[3]</code>부터 널 문자 전까지 출력해 lo가 됩니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>5 6 e lo</code></p></details></div><div class="ex" data-out="11 21 31"><p><strong>예제 4 · static 변수</strong></p><pre><code>#include &lt;stdio.h&gt;
-int f() {
-    static int s = 0;
-    int k = 0;
-    s++;
-    k++;
-    return s * 10 + k;
-}
-int main() {
-    for (int i = 0; i &lt; 3; i++)
-        printf(&quot;%d &quot;, f());
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>s</code>는 static이라 처음 한 번만 0이 되고, 호출이 끝나도 값이 남습니다. 1, 2, 3으로 늘어납니다.</p></li><li><p><code>k</code>는 일반 지역 변수라 호출할 때마다 0에서 다시 시작해 늘 1입니다.</p></li><li><p>그래서 반환값은 11, 21, 31입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>11 21 31</code></p></details></div><div class="ex" data-out="5"><p><strong>예제 5 · switch와 break</strong></p><pre><code>#include &lt;stdio.h&gt;
-int main() {
-    int n = 2, r = 0;
-    switch (n) {
-        case 1: r += 1;
-        case 2: r += 2;
-        case 3: r += 3; break;
-        case 4: r += 4;
-    }
-    printf(&quot;%d&quot;, r);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>n이 2이므로 <code>case 2</code>부터 시작합니다. case 1은 건너뜁니다.</p></li><li><p>case 2에 break가 없어 case 3까지 이어서 실행합니다. r = 2 + 3 = 5.</p></li><li><p>case 3의 break에서 switch를 빠져나가므로 case 4는 실행하지 않습니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>5</code></p></details></div><div class="ex" data-out="6 7 7 14"><p><strong>예제 6 · 증감 연산자</strong></p><pre><code>#include &lt;stdio.h&gt;
-int main() {
-    int a = 5, b;
-    b = a++ + 2;
-    printf(&quot;%d %d &quot;, a, b);
-    b = ++a * 2;
-    printf(&quot;%d %d&quot;, a, b);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>a++ + 2</code>: 지금 값 5로 먼저 계산해 b = 7이 되고, 그 뒤 a가 6이 됩니다.</p></li><li><p><code>++a * 2</code>: a를 먼저 7로 올린 뒤 계산해 b = 14입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>6 7 7 14</code></p></details></div><div class="ex" data-out="16"><p><strong>예제 7 · 재귀 호출</strong></p><pre><code>#include &lt;stdio.h&gt;
-int f(int n) {
-    if (n &lt;= 1) return 1;
-    return n + f(n - 2);
-}
-int main() {
-    printf(&quot;%d&quot;, f(7));
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>호출을 아래로 펼칩니다: f(7) = 7 + f(5), f(5) = 5 + f(3), f(3) = 3 + f(1).</p></li><li><p><code>f(1)</code>은 조건에 걸려 1을 돌려줍니다.</p></li><li><p>가장 깊은 곳부터 거꾸로 채웁니다: f(3) = 4, f(5) = 9, f(7) = 16.</p></li></ol><p class="exo"><strong>출력</strong> <code>16</code></p></details></div><div class="ex" data-out="95 3 80"><p><strong>예제 8 · 구조체 포인터</strong></p><pre><code>#include &lt;stdio.h&gt;
-struct S { int id; int score; };
-int main() {
-    struct S a[3] = {{1, 70}, {2, 90}, {3, 80}};
-    struct S *p = a + 1;
-    p-&gt;score += 5;
-    p++;
-    printf(&quot;%d %d %d&quot;, a[1].score, p-&gt;id, (*p).score);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>p는 <code>a[1]</code>을 가리킵니다. <code>p-&gt;score += 5</code>로 a[1]의 점수가 95가 됩니다.</p></li><li><p><code>p++</code>는 구조체 하나만큼 넘어가 <code>a[2]</code>를 가리킵니다.</p></li><li><p><code>p-&gt;id</code>와 <code>(*p).score</code>는 같은 방식의 접근이라 a[2]의 3과 80입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>95 3 80</code></p></details></div><div class="ex" data-out="16 15"><p><strong>예제 9 · 2차원 배열의 대각선</strong></p><pre><code>#include &lt;stdio.h&gt;
-int main() {
-    int m[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 10}};
-    int s = 0, t = 0;
-    for (int i = 0; i &lt; 3; i++) {
-        s += m[i][i];
-        t += m[i][2 - i];
-    }
-    printf(&quot;%d %d&quot;, s, t);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>m[i][i]</code>는 왼쪽 위에서 오른쪽 아래로 가는 대각선입니다. 1 + 5 + 10 = 16.</p></li><li><p><code>m[i][2 - i]</code>는 오른쪽 위에서 왼쪽 아래로 가는 대각선입니다. 3 + 5 + 7 = 15.</p></li></ol><p class="exo"><strong>출력</strong> <code>16 15</code></p></details></div><h3 id="java-단골-함정">Java 단골 함정</h3>
-<ul><li><p><strong>동적 바인딩</strong>: <code>A obj = new B();</code>에서 오버라이딩된 메서드는 실제 객체(B)의 것이 실행됨</p></li><li><p><strong>생성자 순서</strong>: 자식 생성자는 먼저 부모 생성자를 호출(부모 → 자식 순 출력)</p></li><li><p><strong>static</strong>: 모든 객체가 공유. 객체를 만들 때마다 증가시키면 생성 횟수가 됨</p></li><li><p><strong>문자열 비교</strong>: <code>==</code>는 같은 객체인지, <code>equals()</code>는 내용이 같은지. 리터럴끼리는 <code>==</code>도 true, <code>new String</code>은 false</p></li><li><p><strong>오버로딩 vs 오버라이딩</strong>: 같은 이름·다른 매개변수 vs 상속받은 메서드 재정의</p></li><li><p><strong>super</strong>: 부모의 메서드나 생성자 호출</p></li><li><p><strong>예외</strong>: 예외가 난 줄 이후는 실행되지 않고 catch로 이동, finally는 항상 실행</p></li><li><p><strong>추상 클래스·인터페이스</strong>: 객체를 직접 만들 수 없고 하위 클래스가 구현</p></li></ul>
-<p><strong>예제로 익히기</strong> · 출력을 먼저 적고 확인을 누른 뒤 풀이를 펴 보세요.</p><div class="ex" data-out="B2 1"><p><strong>예제 1 · 동적 바인딩과 필드</strong></p><pre><code>class A {
-    int x = 1;
-    void show() { System.out.print(&quot;A&quot; + x); }
-}
-class B extends A {
-    int x = 2;
-    void show() { System.out.print(&quot;B&quot; + x); }
-}
-public class Main {
-    public static void main(String[] args) {
-        A o = new B();
-        o.show();
-        System.out.print(&quot; &quot; + o.x);
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>메서드는 실제 객체를 따릅니다. o의 실제 객체는 B라서 <code>B.show()</code>가 실행되고, B 안에서 본 x는 2입니다.</p></li><li><p>필드는 변수의 선언 타입을 따릅니다. o는 A 타입으로 선언했으므로 <code>o.x</code>는 A의 1입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>B2 1</code></p></details></div><div class="ex" data-out="P C P3 C3"><p><strong>예제 2 · 생성자 호출 순서</strong></p><pre><code>class P {
-    P() { System.out.print(&quot;P &quot;); }
-    P(int n) { System.out.print(&quot;P&quot; + n + &quot; &quot;); }
-}
-class C extends P {
-    C() { System.out.print(&quot;C &quot;); }
-    C(int n) { super(n); System.out.print(&quot;C&quot; + n + &quot; &quot;); }
-}
-public class Main {
-    public static void main(String[] args) {
-        new C();
-        new C(3);
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>new C()</code>: 자식 생성자 첫 줄에 <code>super()</code>가 숨어 있어 부모의 기본 생성자가 먼저 실행됩니다. P 다음에 C.</p></li><li><p><code>new C(3)</code>: <code>super(n)</code>을 직접 적었으므로 부모의 매개변수 생성자가 실행됩니다. P3 다음에 C3.</p></li></ol><p class="exo"><strong>출력</strong> <code>P C P3 C3</code></p></details></div><div class="ex" data-out="1 3 3"><p><strong>예제 3 · static 필드</strong></p><pre><code>class Cnt {
-    static int total = 0;
-    int id;
-    Cnt() { total++; id = total; }
-}
-public class Main {
-    public static void main(String[] args) {
-        Cnt a = new Cnt();
-        Cnt b = new Cnt();
-        Cnt c = new Cnt();
-        System.out.print(a.id + &quot; &quot; + c.id + &quot; &quot; + Cnt.total);
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>total</code>은 static이라 모든 객체가 하나를 같이 씁니다. 객체를 만들 때마다 1, 2, 3으로 늘어납니다.</p></li><li><p><code>id</code>는 객체마다 따로 있어, 만들어질 때의 total 값이 각자 남습니다. a는 1, c는 3.</p></li></ol><p class="exo"><strong>출력</strong> <code>1 3 3</code></p></details></div><div class="ex" data-out="true false true"><p><strong>예제 4 · 문자열 비교</strong></p><pre><code>public class Main {
-    public static void main(String[] args) {
-        String a = &quot;hi&quot;;
-        String b = &quot;hi&quot;;
-        String c = new String(&quot;hi&quot;);
-        System.out.print((a == b) + &quot; &quot; + (a == c) + &quot; &quot; + a.equals(c));
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>같은 리터럴은 한 객체를 함께 가리키므로 <code>a == b</code>는 true입니다.</p></li><li><p><code>new String</code>은 새 객체를 만들므로 <code>a == c</code>는 false입니다.</p></li><li><p><code>equals</code>는 내용을 견주므로 true입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>true false true</code></p></details></div><div class="ex" data-out="1 3 4 5"><p><strong>예제 5 · 예외 처리 흐름</strong></p><pre><code>public class Main {
-    public static void main(String[] args) {
-        int[] a = {1, 2, 3};
-        try {
-            System.out.print(&quot;1 &quot;);
-            System.out.print(a[3]);
-            System.out.print(&quot;2 &quot;);
-        } catch (ArrayIndexOutOfBoundsException e) {
-            System.out.print(&quot;3 &quot;);
-        } finally {
-            System.out.print(&quot;4 &quot;);
-        }
-        System.out.print(&quot;5&quot;);
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>1을 출력한 뒤 <code>a[3]</code>에서 예외가 납니다. 인덱스는 0~2까지만 있습니다.</p></li><li><p>예외가 난 줄 아래의 2는 건너뛰고 catch로 가 3을 출력합니다.</p></li><li><p>finally는 예외와 상관없이 실행되어 4, 그 뒤 try 문 밖의 5가 출력됩니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>1 3 4 5</code></p></details></div><div class="ex" data-out="Rect area 12"><p><strong>예제 6 · 추상 클래스와 super</strong></p><pre><code>abstract class Shape {
-    abstract int area();
-    String info() { return &quot;area &quot; + area(); }
-}
-class Rect extends Shape {
-    int w, h;
-    Rect(int w, int h) { this.w = w; this.h = h; }
-    int area() { return w * h; }
-    String info() { return &quot;Rect &quot; + super.info(); }
-}
-public class Main {
-    public static void main(String[] args) {
-        Shape s = new Rect(3, 4);
-        System.out.print(s.info());
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>실제 객체가 Rect이므로 <code>Rect.info()</code>가 실행됩니다.</p></li><li><p><code>super.info()</code>는 부모 Shape의 info를 부릅니다. 그 안의 <code>area()</code>는 다시 실제 객체인 Rect의 것이 실행되어 12입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>Rect area 12</code></p></details></div><h3 id="python-단골-함정">Python 단골 함정</h3>
-<ul><li><p><strong>슬라이싱</strong>: <code>a[시작:끝:간격]</code>, 끝은 포함하지 않음. <code>[::-1]</code>은 역순</p></li><li><p><strong>리스트</strong>: <code>append</code>는 통째로 하나 추가, <code>extend</code>는 풀어서 추가. <code>insert(i, x)</code>, <code>pop()</code>, <code>remove(x)</code></p></li><li><p><strong>세트</strong>: 중복 없음, 순서 없음. <code>add</code>, <code>update</code>, <code>remove</code></p></li><li><p><strong>딕셔너리</strong>: <code>d[키] = 값</code>, <code>keys()</code>, <code>values()</code>, <code>items()</code></p></li><li><p><strong>연산자</strong>: <code>/</code> 실수 나눗셈, <code>//</code> 몫, <code>%</code> 나머지, <code>**</code> 거듭제곱</p></li><li><p><strong>다중 대입</strong>: <code>a, b = b, a + b</code>는 오른쪽을 먼저 모두 계산한 뒤 대입</p></li><li><p><strong>문자열 메서드</strong>: <code>upper()</code>, <code>lower()</code>, <code>split()</code>, <code>join()</code>, <code>count()</code>, <code>replace()</code>, <code>find()</code></p></li><li><p><strong>출력 형식</strong>: <code>print(a, b)</code>는 공백으로 구분, 리스트는 <code>[1, 2, 3]</code> 형태로 출력</p></li></ul>
-<p><strong>예제로 익히기</strong> · 출력을 먼저 적고 확인을 누른 뒤 풀이를 펴 보세요.</p><div class="ex" data-out="[1, 2, 3] [0, 2, 4] [5, 4] [4, 5]"><p><strong>예제 1 · 슬라이싱</strong></p><pre><code>a = [0, 1, 2, 3, 4, 5]
-print(a[1:4], a[::2], a[::-1][:2], a[-2:])</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>a[1:4]</code>는 1번부터 3번까지입니다. 끝 번호 4는 포함하지 않습니다.</p></li><li><p><code>a[::2]</code>는 처음부터 두 칸씩 건너뜁니다.</p></li><li><p><code>a[::-1][:2]</code>는 뒤집은 뒤 앞의 두 개를 자릅니다.</p></li><li><p><code>a[-2:]</code>는 뒤에서 두 번째부터 끝까지입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>[1, 2, 3] [0, 2, 4] [5, 4] [4, 5]</code></p></details></div><div class="ex" data-out="5 [1, 2, [3, 4], 5, 6]"><p><strong>예제 2 · append와 extend</strong></p><pre><code>a = [1, 2]
-a.append([3, 4])
-a.extend([5, 6])
-print(len(a), a)</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>append</code>는 리스트를 통째로 한 칸에 넣습니다. [1, 2, [3, 4]]가 되어 길이가 3입니다.</p></li><li><p><code>extend</code>는 풀어서 하나씩 넣습니다. 5와 6이 따로 들어가 길이가 5입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>5 [1, 2, [3, 4], 5, 6]</code></p></details></div><div class="ex" data-out="4 10 {&#x27;a&#x27;: 11, &#x27;b&#x27;: 2} (&#x27;b&#x27;, 2)"><p><strong>예제 3 · 세트와 딕셔너리</strong></p><pre><code>s = {3, 1, 3, 2}
-s.add(1)
-s.update([4, 2])
-d = {&#x27;a&#x27;: 1}
-d[&#x27;b&#x27;] = 2
-d[&#x27;a&#x27;] += 10
-print(len(s), sum(s), d, list(d.items())[1])</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>세트는 중복을 버립니다. 처음에 {1, 2, 3}이고, 1은 이미 있어 그대로, update로 4만 새로 들어가 4개입니다. 합은 10.</p></li><li><p>딕셔너리는 없는 키에 대입하면 추가, 있는 키에 대입하면 값이 바뀝니다.</p></li><li><p><code>items()</code>는 (키, 값) 묶음을 넣은 순서대로 줍니다. 1번은 두 번째로 넣은 b입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>4 10 {&#x27;a&#x27;: 11, &#x27;b&#x27;: 2} (&#x27;b&#x27;, 2)</code></p></details></div><div class="ex" data-out="5 8 3.5 3 1 8"><p><strong>예제 4 · 다중 대입과 연산자</strong></p><pre><code>a, b = 1, 2
-for _ in range(3):
-    a, b = b, a + b
-print(a, b, 7 / 2, 7 // 2, 7 % 2, 2 ** 3)</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>다중 대입은 오른쪽을 먼저 모두 계산한 뒤 한꺼번에 넣습니다. (1, 2) → (2, 3) → (3, 5) → (5, 8).</p></li><li><p><code>/</code>는 늘 실수라 3.5, <code>//</code>는 몫 3, <code>%</code>는 나머지 1, <code>**</code>는 거듭제곱 8입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>5 8 3.5 3 1 8</code></p></details></div><div class="ex" data-out="a-b-c 1 abc 4"><p><strong>예제 5 · 문자열 메서드</strong></p><pre><code>s = &quot;a,b,c&quot;
-t = s.split(&quot;,&quot;)
-print(&quot;-&quot;.join(t), s.upper().count(&quot;B&quot;), s.replace(&quot;,&quot;, &quot;&quot;), s.find(&quot;c&quot;))</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>split(",")</code>은 쉼표에서 잘라 ['a', 'b', 'c']를 만들고, <code>join</code>이 그 사이에 -를 넣어 붙입니다.</p></li><li><p>대문자로 바꾼 뒤 B를 세면 1개입니다.</p></li><li><p><code>find</code>는 처음 나오는 위치를 0부터 세어 줍니다. c는 4번입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>a-b-c 1 abc 4</code></p></details></div><div class="ex" data-out="[1, [2, 3, 5], 4] [9, [2, 3, 5]]"><p><strong>예제 6 · 대입과 얕은 복사</strong></p><pre><code>a = [1, [2, 3]]
-b = a
-c = a.copy()
-b.append(4)
-c[1].append(5)
-c[0] = 9
-print(a, c)</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>b = a</code>는 복사가 아니라 같은 리스트에 이름을 하나 더 붙인 것입니다. b에 4를 넣으면 a에도 보입니다.</p></li><li><p><code>copy()</code>는 겉 리스트만 새로 만들고, 안쪽 리스트 [2, 3]은 a와 함께 씁니다. 그래서 <code>c[1].append(5)</code>는 a에도 보입니다.</p></li><li><p><code>c[0] = 9</code>는 c의 겉 칸만 바꾸므로 a의 첫 값은 1 그대로입니다.</p></li></ol><p class="exo"><strong>출력</strong> <code>[1, [2, 3, 5], 4] [9, [2, 3, 5]]</code></p></details></div><h3 id="sql-작성-템플릿">SQL 작성 템플릿</h3>
-<p>실기에서는 SQL을 직접 써야 하므로 아래 형식을 손으로 여러 번 써 보세요.</p>
-<pre><code class="language-sql">SELECT 열1, 집계함수(열2) FROM 테이블 WHERE 조건
-  GROUP BY 열1 HAVING 그룹조건 ORDER BY 열1 DESC;
-
-INSERT INTO 테이블 (열1, 열2) VALUES (값1, 값2);
-UPDATE 테이블 SET 열 = 값 WHERE 조건;
-DELETE FROM 테이블 WHERE 조건;
-
-CREATE TABLE 테이블 (열 INT PRIMARY KEY, 열 VARCHAR(20) NOT NULL,
-  FOREIGN KEY (열) REFERENCES 다른테이블(열));
-ALTER TABLE 테이블 ADD 열 타입;
-DROP TABLE 테이블 CASCADE;
-CREATE VIEW 뷰 AS SELECT ...;
-CREATE INDEX 인덱스 ON 테이블(열);
-
-GRANT SELECT, UPDATE ON 테이블 TO 사용자 WITH GRANT OPTION;
-REVOKE SELECT ON 테이블 FROM 사용자 CASCADE;
-
-SELECT A.열 FROM A JOIN B ON A.키 = B.키;          -- 내부 조인
-SELECT A.열 FROM A LEFT OUTER JOIN B ON A.키 = B.키; -- 왼쪽 전부 유지
-SELECT 열 FROM 테이블 WHERE 열 IN (SELECT 열 FROM ...); -- 서브쿼리</code></pre>
-<ul><li><p>문자열과 날짜는 작은따옴표 <code>&#39;전자&#39;</code>로 감싸기</p></li><li><p>NULL 비교는 <code>= NULL</code>이 아니라 <code>IS NULL</code></p></li><li><p>결과 문제는 WHERE → GROUP BY → HAVING → SELECT → ORDER BY 순서로 표를 줄여 가며 계산</p></li></ul>
-<p><strong>예제로 익히기</strong> · 출력을 먼저 적고 확인을 누른 뒤 풀이를 펴 보세요.</p><pre><code>[학생]
-학번 | 이름   | 학과   | 점수
-1    | 김철수 | 컴퓨터 | 85
-2    | 이영희 | 전자   | 92
-3    | 박민수 | 컴퓨터 | 78
-4    | 최지은 | 경영   | NULL
-5    | 정다은 | 전자   | 70</code></pre><div class="ex" data-out="전자 | 2 | 81
-컴퓨터 | 2 | 81.5"><p><strong>예제 1 · 그룹과 집계</strong></p><pre><code>SELECT 학과, COUNT(*), AVG(점수)
-FROM 학생
-GROUP BY 학과
-HAVING COUNT(*) &gt;= 2
-ORDER BY 학과;</code></pre><p class="try"><input type="text" aria-label="결과 입력" placeholder="결과을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>학과별로 묶으면 컴퓨터 2명, 전자 2명, 경영 1명입니다.</p></li><li><p>HAVING은 묶은 뒤에 거르는 조건입니다. 1명뿐인 경영이 빠집니다.</p></li><li><p>평균은 전자 (92 + 70) / 2 = 81, 컴퓨터 (85 + 78) / 2 = 81.5입니다.</p></li></ol><p class="exo"><strong>결과</strong> <pre><code>전자 | 2 | 81
-컴퓨터 | 2 | 81.5</code></pre></p></details></div><div class="ex" data-out="5 | 4 | 325 | 81.25"><p><strong>예제 2 · NULL과 집계 함수</strong></p><pre><code>SELECT COUNT(*), COUNT(점수), SUM(점수), AVG(점수)
-FROM 학생;</code></pre><p class="try"><input type="text" aria-label="결과 입력" placeholder="결과을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>COUNT(*)</code>는 행의 수라 5입니다.</p></li><li><p><code>COUNT(점수)</code>는 NULL을 빼고 세어 4입니다.</p></li><li><p>AVG도 NULL을 빼고 계산합니다. 325 / 4 = 81.25이고, 5로 나누지 않습니다.</p></li></ol><p class="exo"><strong>결과</strong> <code>5 | 4 | 325 | 81.25</code></p></details></div><div class="ex" data-out="3"><p><strong>예제 3 · NULL과 비교</strong></p><pre><code>SELECT COUNT(*) FROM 학생 WHERE 점수 &lt;&gt; 85;</code></pre><p class="try"><input type="text" aria-label="결과 입력" placeholder="결과을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>점수가 85가 아닌 행은 92, 78, 70의 3개입니다.</p></li><li><p>NULL은 어떤 값과 비교해도 참이 되지 않아 최지은은 빠집니다. NULL을 찾으려면 <code>IS NULL</code>을 써야 합니다.</p></li></ol><p class="exo"><strong>결과</strong> <code>3</code></p></details></div><div class="ex" data-out="이영희
-김철수"><p><strong>예제 4 · 서브쿼리</strong></p><pre><code>SELECT 이름 FROM 학생
-WHERE 점수 &gt; (SELECT AVG(점수) FROM 학생)
-ORDER BY 점수 DESC;</code></pre><p class="try"><input type="text" aria-label="결과 입력" placeholder="결과을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p>괄호 안을 먼저 계산합니다. 평균은 81.25입니다.</p></li><li><p>81.25보다 큰 점수는 92(이영희), 85(김철수)이고 점수가 높은 순서로 나옵니다.</p></li></ol><p class="exo"><strong>결과</strong> <pre><code>이영희
-김철수</code></pre></p></details></div><div class="ex" data-out="최지은
-정다은"><p><strong>예제 5 · LIKE와 IN</strong></p><pre><code>SELECT 이름 FROM 학생
-WHERE 이름 LIKE &#x27;%은&#x27; AND 학과 IN (&#x27;경영&#x27;, &#x27;전자&#x27;)
-ORDER BY 학번;</code></pre><p class="try"><input type="text" aria-label="결과 입력" placeholder="결과을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>풀이와 답 보기</summary><ol><li><p><code>%</code>는 글자 몇 개든 대신합니다. <code>'%은'</code>은 은으로 끝나는 이름으로 최지은, 정다은입니다.</p></li><li><p><code>IN</code>은 목록 중 하나와 같으면 참입니다. 둘 다 경영이나 전자라서 그대로 남습니다.</p></li></ol><p class="exo"><strong>결과</strong> <pre><code>최지은
-정다은</code></pre></p></details></div><h3 id="종합-예제-변수-표로-따라가기">종합 예제: 변수 표로 따라가기</h3><p>실제 시험은 함정 여러 개를 한 코드에 섞습니다. 종이에 변수 표를 그리고, 한 줄 실행할 때마다 바뀐 값을 적어 내려가세요. 출력을 적어 확인한 뒤 변수 표를 펴서 견주면 됩니다. 코드를 직접 돌려 보고 싶으면 복사 단추로 복사해 <a href="https://www.onlinegdb.com/" target="_blank" rel="noopener">온라인 실행기 <small>(새 창)</small></a>에 붙여 넣으세요.</p><div class="ex" data-out="10 24"><p><strong>종합 1 · C · static, 포인터 인자, continue</strong></p><pre><code>#include &lt;stdio.h&gt;
-int f(int *p, int n) {
-    static int call = 0;
-    int s = 0;
-    call++;
-    for (int i = 0; i &lt; n; i++) {
-        if (p[i] % 2 == 0) continue;
-        s += p[i] * call;
-    }
-    return s;
-}
-int main() {
-    int a[5] = {3, 4, 7, 8, 5};
-    int x = f(a, 3);
-    int y = f(a + 2, 3);
-    printf(&quot;%d %d&quot;, x, y);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>변수 표와 답 보기</summary><div class="tw"><table><thead><tr><th>호출</th><th>call</th><th>i</th><th>p[i]</th><th>처리</th><th>s</th></tr></thead><tbody><tr><td>f(a, 3)</td><td>1</td><td>0</td><td>3</td><td>홀수, 3 × 1 더함</td><td>3</td></tr><tr><td></td><td>1</td><td>1</td><td>4</td><td>짝수, continue</td><td>3</td></tr><tr><td></td><td>1</td><td>2</td><td>7</td><td>홀수, 7 × 1 더함</td><td>10</td></tr><tr><td>f(a + 2, 3)</td><td>2</td><td>0</td><td>7</td><td>홀수, 7 × 2 더함</td><td>14</td></tr><tr><td></td><td>2</td><td>1</td><td>8</td><td>짝수, continue</td><td>14</td></tr><tr><td></td><td>2</td><td>2</td><td>5</td><td>홀수, 5 × 2 더함</td><td>24</td></tr></tbody></table></div><ul><li><p><code>call</code>은 static이라 두 번째 호출에서 2가 됩니다. <code>s</code>는 일반 지역 변수라 호출마다 0에서 시작합니다.</p></li><li><p><code>a + 2</code>를 넘기면 함수 안의 <code>p[0]</code>은 <code>a[2]</code>입니다. 두 번째 호출은 7, 8, 5를 봅니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>10 24</code></p></details></div><div class="ex" data-out="edcba 2 c"><p><strong>종합 2 · C · 포인터 두 개로 문자열 뒤집기</strong></p><pre><code>#include &lt;stdio.h&gt;
-int main() {
-    char s[] = &quot;abcde&quot;;
-    char *p = s, *q = s + 4;
-    int n = 0;
-    while (p &lt; q) {
-        char t = *p;
-        *p++ = *q;
-        *q-- = t;
-        n++;
-    }
-    printf(&quot;%s %d %c&quot;, s, n, *p);
-    return 0;
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>변수 표와 답 보기</summary><div class="tw"><table><thead><tr><th>n</th><th>반복 전 p</th><th>반복 전 q</th><th>바꾼 글자</th><th>반복 뒤 s</th><th>반복 뒤 p, q</th></tr></thead><tbody><tr><td>1</td><td>s[0]</td><td>s[4]</td><td>a ↔ e</td><td>ebcda</td><td>s[1], s[3]</td></tr><tr><td>2</td><td>s[1]</td><td>s[3]</td><td>b ↔ d</td><td>edcba</td><td>s[2], s[2]</td></tr></tbody></table></div><ul><li><p><code>*p++ = *q</code>는 p가 가리키는 칸에 먼저 값을 넣고, 그 뒤 p를 한 칸 옮깁니다. <code>*q--</code>도 같은 순서입니다.</p></li><li><p>두 번 돈 뒤 p와 q가 모두 <code>s[2]</code>라 <code>p &lt; q</code>가 거짓이 되어 끝납니다. 가운데 글자 c는 건드리지 않습니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>edcba 2 c</code></p></details></div><div class="ex" data-out="2 19 12"><p><strong>종합 3 · Java · 생성자 순서, 오버라이딩, static</strong></p><pre><code>class A {
-    static int cnt = 0;
-    int v;
-    A(int v) { this.v = v; cnt++; init(); }
-    void init() { v += 1; }
-    int get() { return v; }
-}
-class B extends A {
-    B(int v) { super(v * 2); cnt += 10; }
-    void init() { v += 5; }
-    int get() { return v + cnt; }
-}
-public class Main {
-    public static void main(String[] args) {
-        A x = new A(1);
-        A y = new B(1);
-        System.out.print(x.get() + &quot; &quot; + y.get() + &quot; &quot; + A.cnt);
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>변수 표와 답 보기</summary><div class="tw"><table><thead><tr><th>실행한 것</th><th>x.v</th><th>y.v</th><th>cnt</th></tr></thead><tbody><tr><td>new A(1): v = 1, cnt++</td><td>1</td><td>-</td><td>1</td></tr><tr><td>A의 init(): v += 1</td><td>2</td><td>-</td><td>1</td></tr><tr><td>new B(1): super(2)로 v = 2, cnt++</td><td>2</td><td>2</td><td>2</td></tr><tr><td>B의 init(): v += 5</td><td>2</td><td>7</td><td>2</td></tr><tr><td>B 생성자의 나머지: cnt += 10</td><td>2</td><td>7</td><td>12</td></tr></tbody></table></div><ul><li><p>부모 생성자 안에서 부른 <code>init()</code>도 실제 객체를 따릅니다. y를 만들 때는 B의 init이 실행되어 5가 더해집니다.</p></li><li><p><code>cnt</code>는 static이라 x와 y가 함께 씁니다. 출력할 때는 이미 12입니다.</p></li><li><p><code>x.get()</code>은 A의 것이라 2, <code>y.get()</code>은 B의 것이라 7 + 12 = 19입니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>2 19 12</code></p></details></div><div class="ex" data-out="102"><p><strong>종합 4 · Java · 반복문 안의 try, catch, finally</strong></p><pre><code>public class Main {
-    static int div(int a, int b) { return a / b; }
-    public static void main(String[] args) {
-        int[] d = {4, 2, 0, 1};
-        int s = 0;
-        for (int i = 0; i &lt; d.length; i++) {
-            try {
-                s += div(8, d[i]);
-                s++;
-            } catch (ArithmeticException e) {
-                s -= 1;
-            } finally {
-                s *= 2;
-            }
-        }
-        System.out.print(s);
-    }
-}</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>변수 표와 답 보기</summary><div class="tw"><table><thead><tr><th>i</th><th>d[i]</th><th>try 또는 catch</th><th>finally 전 s</th><th>finally 뒤 s</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>8 / 4 = 2 더하고 1 증가</td><td>3</td><td>6</td></tr><tr><td>1</td><td>2</td><td>8 / 2 = 4 더하고 1 증가</td><td>11</td><td>22</td></tr><tr><td>2</td><td>0</td><td>0으로 나눠 예외, catch에서 1 뺌</td><td>21</td><td>42</td></tr><tr><td>3</td><td>1</td><td>8 / 1 = 8 더하고 1 증가</td><td>51</td><td>102</td></tr></tbody></table></div><ul><li><p>0으로 나누면 <code>s += ...</code>은 실행되지 않고, 그 아래 <code>s++</code>도 건너뛴 채 catch로 갑니다.</p></li><li><p>finally는 예외가 나든 안 나든 매번 실행됩니다. 그리고 예외를 잡았으므로 반복문은 멈추지 않고 다음 i로 넘어갑니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>102</code></p></details></div><div class="ex" data-out="{&#x27;ab&#x27;: 3, &#x27;c&#x27;: 2, &#x27;de&#x27;: 1} [3, 1, 5] True ab"><p><strong>종합 5 · Python · 딕셔너리 세기, 기본 인자 리스트</strong></p><pre><code>def f(a, k=[]):
-    for x in a:
-        if x % 2:
-            k.append(x)
-    return k
-
-d = {}
-for w in [&quot;ab&quot;, &quot;c&quot;, &quot;ab&quot;, &quot;de&quot;, &quot;c&quot;, &quot;ab&quot;]:
-    d[w] = d.get(w, 0) + 1
-r = f(list(d.values()))
-r2 = f([5, 6])
-print(d, r, r2 is r, sorted(d, key=lambda w: -d[w])[0])</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>변수 표와 답 보기</summary><div class="tw"><table><thead><tr><th>실행한 것</th><th>결과</th></tr></thead><tbody><tr><td>단어 세기가 끝난 뒤 d</td><td>{&#x27;ab&#x27;: 3, &#x27;c&#x27;: 2, &#x27;de&#x27;: 1}</td></tr><tr><td>f([3, 2, 1]): 홀수만 k에 넣음</td><td>k = [3, 1], r이 이 리스트를 가리킴</td></tr><tr><td>f([5, 6]): 같은 k에 5를 넣음</td><td>k = [3, 1, 5], r2도 같은 리스트</td></tr><tr><td>횟수가 많은 순서로 정렬한 첫 키</td><td>ab</td></tr></tbody></table></div><ul><li><p><code>d.get(w, 0)</code>은 키가 없으면 0을 줍니다. 그래서 처음 본 단어는 1이 됩니다.</p></li><li><p>기본 인자 <code>k=[]</code>는 함수를 정의할 때 한 번만 만들어집니다. 두 번째 호출이 같은 리스트에 이어서 넣으므로, 출력할 때 r도 [3, 1, 5]입니다.</p></li><li><p><code>x % 2</code>는 홀수면 1이라 참으로 취급됩니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>{&#x27;ab&#x27;: 3, &#x27;c&#x27;: 2, &#x27;de&#x27;: 1} [3, 1, 5] True ab</code></p></details></div><div class="ex" data-out="[1, 16, 25] [16, 1] 17"><p><strong>종합 6 · Python · 클래스로 만든 스택과 슬라이싱</strong></p><pre><code>class Stack:
-    def __init__(self):
-        self.d = []
-    def push(self, x):
-        self.d.append(x)
-        return self
-    def pop(self):
-        return self.d.pop()
-
-s = Stack()
-for i in range(1, 6):
-    if i % 3 == 0:
-        s.pop()
-    else:
-        s.push(i * i)
-print(s.d, s.d[::-1][1:], sum(s.d[:2]))</code></pre><p class="try"><input type="text" aria-label="출력 입력" placeholder="출력을 적어 보세요" autocomplete="off" spellcheck="false"><button type="button" class="chk">확인</button><span class="res" aria-live="polite"></span></p><details><summary>변수 표와 답 보기</summary><div class="tw"><table><thead><tr><th>i</th><th>한 일</th><th>s.d</th></tr></thead><tbody><tr><td>1</td><td>push(1)</td><td>[1]</td></tr><tr><td>2</td><td>push(4)</td><td>[1, 4]</td></tr><tr><td>3</td><td>3의 배수, pop()으로 4를 꺼냄</td><td>[1]</td></tr><tr><td>4</td><td>push(16)</td><td>[1, 16]</td></tr><tr><td>5</td><td>push(25)</td><td>[1, 16, 25]</td></tr></tbody></table></div><ul><li><p><code>range(1, 6)</code>은 1부터 5까지입니다. 6은 포함하지 않습니다.</p></li><li><p><code>s.d[::-1][1:]</code>은 뒤집은 [25, 16, 1]에서 맨 앞을 뺀 [16, 1]입니다.</p></li><li><p><code>s.d[:2]</code>는 앞의 두 개 [1, 16]이라 합이 17입니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>[1, 16, 25] [16, 1] 17</code></p></details></div><h3 id="단답형-대비">단답형 대비</h3>
-<ul><li><p><strong>영문 약어는 철자까지 정확히</strong>: ARP, MQTT, NFV, SDN, TDD, AJAX, HRN, DCL, APT 등. 한글로 물으면 한글로, 영문으로 물으면 영문으로 쓰는 것이 안전합니다.</p></li><li><p><strong>실기 단골 묶음</strong>: 보안 공격(SQL 삽입, XSS, CSRF, Smurf, Land, SYN Flooding, 랜섬웨어), 디자인 패턴 이름, 테스트 기법(경계값 분석, 회귀 테스트, 스텁·드라이버), 결합도·응집도 이름, 정규형, 프로토콜(ARP, ICMP, TCP 3-way handshake), 신기술 용어</p></li><li><p><strong>&quot;쓰시오&quot; 문제는 개수를 확인</strong>: “3가지를 쓰시오”면 정확히 3개를 씁니다.</p></li></ul>
-<h3 id="단답형-빈출-용어집">단답형 빈출 용어집</h3><p>단답형은 설명을 읽고 용어를 적는 문제입니다. 분야별 용어 135개와 순서대로 쓰는 묶음 20개를 모았습니다. 아래 단추로 답을 가린 뒤, 속으로 답하고 칸을 눌러 확인하세요.</p><p class="glbar"><button type="button" class="glbtn" id="glToggle" aria-pressed="false">답 가리기</button></p><p><strong>순서대로 쓰는 묶음</strong></p><div class="tw"><table class="gl"><thead><tr><th>묻는 것</th><th>답</th></tr></thead><tbody><tr><td>결합도를 약한 것부터 강한 것 순서로</td><td class="ans" tabindex="0">자료 → 스탬프 → 제어 → 외부 → 공통 → 내용</td></tr><tr><td>응집도를 강한 것부터 약한 것 순서로</td><td class="ans" tabindex="0">기능적 → 순차적 → 교환(통신)적 → 절차적 → 시간적 → 논리적 → 우연적</td></tr><tr><td>OSI 7계층을 아래부터</td><td class="ans" tabindex="0">물리 → 데이터 링크 → 네트워크 → 전송 → 세션 → 표현 → 응용</td></tr><tr><td>계층별 전송 단위(물리 ~ 전송)</td><td class="ans" tabindex="0">비트 → 프레임 → 패킷 → 세그먼트</td></tr><tr><td>정규화 단계별로 없애는 것</td><td class="ans" tabindex="0">1NF 원자값이 아닌 값 → 2NF 부분 함수 종속 → 3NF 이행 함수 종속 → BCNF 후보키가 아닌 결정자 → 4NF 다치 종속 → 5NF 조인 종속</td></tr><tr><td>트랜잭션의 4가지 특성</td><td class="ans" tabindex="0">원자성(Atomicity), 일관성(Consistency), 독립성·격리성(Isolation), 영속성(Durability)</td></tr><tr><td>데이터베이스 설계 순서</td><td class="ans" tabindex="0">요구 조건 분석 → 개념적 설계 → 논리적 설계 → 물리적 설계 → 구현</td></tr><tr><td>스키마 3계층</td><td class="ans" tabindex="0">외부 스키마, 개념 스키마, 내부 스키마</td></tr><tr><td>테스트 단계 순서(V 모델)</td><td class="ans" tabindex="0">단위 → 통합 → 시스템 → 인수</td></tr><tr><td>V 모델에서 개발 단계와 짝이 되는 테스트</td><td class="ans" tabindex="0">요구사항 ↔ 인수, 분석 ↔ 시스템, 설계 ↔ 통합, 구현 ↔ 단위</td></tr><tr><td>형상 관리 절차</td><td class="ans" tabindex="0">형상 식별 → 형상 통제 → 형상 감사 → 형상 기록(상태 보고)</td></tr><tr><td>요구사항 개발 절차</td><td class="ans" tabindex="0">도출 → 분석 → 명세 → 확인</td></tr><tr><td>교착상태가 생기는 4가지 조건</td><td class="ans" tabindex="0">상호 배제, 점유와 대기, 비선점, 환형 대기</td></tr><tr><td>럼바우 분석 기법의 3가지 모델링과 도구</td><td class="ans" tabindex="0">객체 모델링(객체 다이어그램) → 동적 모델링(상태 다이어그램) → 기능 모델링(자료 흐름도)</td></tr><tr><td>객체지향 설계 5원칙(SOLID)</td><td class="ans" tabindex="0">단일 책임(SRP), 개방-폐쇄(OCP), 리스코프 치환(LSP), 인터페이스 분리(ISP), 의존 역전(DIP)</td></tr><tr><td>XP의 5가지 핵심 가치</td><td class="ans" tabindex="0">의사소통, 단순성, 용기, 존중, 피드백</td></tr><tr><td>UI 설계 원칙 4가지</td><td class="ans" tabindex="0">직관성, 유효성, 학습성, 유연성</td></tr><tr><td>보안의 3요소</td><td class="ans" tabindex="0">기밀성(Confidentiality), 무결성(Integrity), 가용성(Availability)</td></tr><tr><td>AAA의 세 가지</td><td class="ans" tabindex="0">인증(Authentication), 인가·권한 부여(Authorization), 계정 관리(Accounting)</td></tr><tr><td>유지보수의 4가지 유형</td><td class="ans" tabindex="0">수정(Corrective), 적응(Adaptive), 완전(Perfective), 예방(Preventive)</td></tr></tbody></table></div></div><p><strong>소프트웨어 설계와 개발</strong></p><div class="tw"><table class="gl"><thead><tr><th>설명</th><th>용어</th></tr></thead><tbody><tr><td>사용자가 시스템에 바라는 기능이 아니라 성능, 보안, 사용성 같은 품질이나 제약을 적은 요구사항</td><td class="ans" tabindex="0">비기능 요구사항</td></tr><tr><td>시스템과 사용자의 상호작용을 액터와 타원으로 나타내는 UML 다이어그램</td><td class="ans" tabindex="0">유스케이스 다이어그램</td></tr><tr><td>객체들이 주고받는 메시지를 시간 순서대로 나타내는 UML 다이어그램</td><td class="ans" tabindex="0">시퀀스(순차) 다이어그램</td></tr><tr><td>객체의 상태가 사건에 따라 어떻게 바뀌는지 나타내는 UML 다이어그램</td><td class="ans" tabindex="0">상태 다이어그램</td></tr><tr><td>전체와 부분의 관계이면서 전체가 없어지면 부분도 없어지는 UML 관계</td><td class="ans" tabindex="0">포함·합성(Composition) 관계</td></tr><tr><td>한 모듈을 직접 부르는 상위 모듈의 수 / 한 모듈이 직접 부르는 하위 모듈의 수</td><td class="ans" tabindex="0">팬인(Fan-In) / 팬아웃(Fan-Out)</td></tr><tr><td>겉으로 보이는 동작은 그대로 두고 코드 내부 구조만 개선하는 작업</td><td class="ans" tabindex="0">리팩토링(Refactoring)</td></tr><tr><td>기존 소프트웨어를 분석해 설계 정보나 명세를 거꾸로 뽑아내는 작업</td><td class="ans" tabindex="0">역공학(Reverse Engineering)</td></tr><tr><td>일정한 주기(스프린트)로 작동하는 제품을 조금씩 만들어 가는 애자일 방법으로, 백로그와 일일 회의를 쓰는 것</td><td class="ans" tabindex="0">스크럼(Scrum)</td></tr><tr><td>위험 분석을 중심으로 계획, 위험 분석, 개발, 평가를 여러 번 반복하는 개발 모형</td><td class="ans" tabindex="0">나선형 모형(Spiral Model)</td></tr><tr><td>고객의 요구를 빨리 확인하려고 견본을 먼저 만들어 보여 주는 개발 모형</td><td class="ans" tabindex="0">프로토타입 모형</td></tr><tr><td>사용자의 요청을 받는 부분, 데이터와 업무 처리, 화면을 셋으로 나누는 아키텍처 패턴</td><td class="ans" tabindex="0">MVC 패턴</td></tr><tr><td>데이터가 여러 처리 단계를 차례로 거치며 흘러가는 아키텍처 패턴</td><td class="ans" tabindex="0">파이프-필터 패턴</td></tr><tr><td>음성이나 몸짓 같은 자연스러운 동작으로 조작하는 사용자 인터페이스</td><td class="ans" tabindex="0">NUI(Natural User Interface)</td></tr><tr><td>소프트웨어 제품 품질 특성을 정한 국제 표준(기능 적합성, 신뢰성, 사용성 등 8개)</td><td class="ans" tabindex="0">ISO/IEC 25010</td></tr><tr><td>소프트웨어 개발 조직의 프로세스 성숙도를 5단계로 평가하는 모델</td><td class="ans" tabindex="0">CMMI</td></tr></tbody></table></div></div><p><strong>테스트</strong></p><div class="tw"><table class="gl"><thead><tr><th>설명</th><th>용어</th></tr></thead><tbody><tr><td>프로그램 내부 구조와 논리를 보고 경로를 따져 가며 하는 테스트</td><td class="ans" tabindex="0">화이트박스 테스트</td></tr><tr><td>내부는 보지 않고 입력과 출력만으로 기능을 확인하는 테스트</td><td class="ans" tabindex="0">블랙박스 테스트</td></tr><tr><td>모든 문장을 한 번 이상 실행하게 하는 커버리지</td><td class="ans" tabindex="0">구문(문장) 커버리지</td></tr><tr><td>전체 조건식이 참과 거짓을 한 번씩 갖게 하는 커버리지</td><td class="ans" tabindex="0">결정(분기) 커버리지</td></tr><tr><td>전체 조건식 안의 개별 조건이 참과 거짓을 한 번씩 갖게 하는 커버리지</td><td class="ans" tabindex="0">조건 커버리지</td></tr><tr><td>개별 조건 하나가 다른 조건과 상관없이 전체 결과에 영향을 주는지까지 확인하는 커버리지</td><td class="ans" tabindex="0">변경 조건/결정 커버리지(MC/DC)</td></tr><tr><td>입력을 유효한 구간과 무효한 구간으로 나누어 대표값으로 시험하는 기법</td><td class="ans" tabindex="0">동치(동등) 분할</td></tr><tr><td>구간의 경계에 있는 값으로 시험하는 기법</td><td class="ans" tabindex="0">경계값 분석</td></tr><tr><td>입력 조건과 결과의 관계를 그래프로 그려 테스트 케이스를 뽑는 기법</td><td class="ans" tabindex="0">원인-결과 그래프</td></tr><tr><td>경험과 감각으로 오류가 날 만한 곳을 짚어 시험하는 기법</td><td class="ans" tabindex="0">오류 예측</td></tr><tr><td>테스트 결과가 맞는지 판단하려고 미리 정해 둔 참값을 대입해 견주는 기법이나 활동</td><td class="ans" tabindex="0">테스트 오라클</td></tr><tr><td>고친 뒤에 다른 곳이 망가지지 않았는지 이전 테스트를 다시 돌리는 것</td><td class="ans" tabindex="0">회귀 테스트</td></tr><tr><td>같은 테스트 케이스를 되풀이하면 새 결함을 더 찾지 못한다는 원리</td><td class="ans" tabindex="0">살충제 패러독스</td></tr><tr><td>결함의 대부분이 소수의 모듈에 몰려 있다는 원리</td><td class="ans" tabindex="0">결함 집중(파레토 법칙)</td></tr><tr><td>개발자의 장소에서 사용자가 개발자 앞에서 하는 인수 테스트 / 실제 사용자 환경에서 하는 인수 테스트</td><td class="ans" tabindex="0">알파 테스트 / 베타 테스트</td></tr><tr><td>시스템이 감당할 수 있는 한계를 넘는 부하를 주어 보는 성능 테스트</td><td class="ans" tabindex="0">스트레스(강도) 테스트</td></tr><tr><td>작성자가 설명하며 가볍게 검토하는 회의 / 전문 검토자가 절차와 체크리스트로 결함을 찾는 공식 검토</td><td class="ans" tabindex="0">워크스루 / 인스펙션</td></tr></tbody></table></div></div><p><strong>데이터베이스</strong></p><div class="tw"><table class="gl"><thead><tr><th>설명</th><th>용어</th></tr></thead><tbody><tr><td>튜플을 유일하게 구별하지만 최소성은 만족하지 않는 키</td><td class="ans" tabindex="0">슈퍼키</td></tr><tr><td>유일성과 최소성을 모두 만족하는 키</td><td class="ans" tabindex="0">후보키</td></tr><tr><td>후보키 중 기본키로 뽑히지 않고 남은 키</td><td class="ans" tabindex="0">대체키</td></tr><tr><td>다른 릴레이션의 기본키를 가리키는 속성</td><td class="ans" tabindex="0">외래키</td></tr><tr><td>외래키 값은 NULL이거나 참조하는 릴레이션의 기본키 값이어야 한다는 제약</td><td class="ans" tabindex="0">참조 무결성</td></tr><tr><td>릴레이션의 속성 개수 / 튜플 개수</td><td class="ans" tabindex="0">차수(Degree) / 카디널리티(Cardinality)</td></tr><tr><td>테이블 설계가 잘못되어 삽입, 삭제, 갱신 때 생기는 원치 않는 현상</td><td class="ans" tabindex="0">이상(Anomaly)</td></tr><tr><td>조건에 맞는 튜플을 고르는 관계 대수 연산과 기호</td><td class="ans" tabindex="0">셀렉트(σ)</td></tr><tr><td>원하는 속성만 뽑는 관계 대수 연산과 기호</td><td class="ans" tabindex="0">프로젝트(π)</td></tr><tr><td>공통 속성으로 두 릴레이션을 합치는 관계 대수 연산과 기호</td><td class="ans" tabindex="0">조인(⋈)</td></tr><tr><td>원하는 정보가 무엇인지만 적는 비절차적 언어로, 튜플 관계 해석과 도메인 관계 해석이 있는 것</td><td class="ans" tabindex="0">관계 해석</td></tr><tr><td>하나 이상의 테이블에서 만들어 낸 가상의 테이블</td><td class="ans" tabindex="0">뷰(View)</td></tr><tr><td>검색을 빠르게 하려고 키 값과 위치를 따로 모아 둔 구조</td><td class="ans" tabindex="0">인덱스</td></tr><tr><td>장애 뒤에 완료된 트랜잭션의 작업을 다시 하는 연산 / 완료되지 않은 트랜잭션의 작업을 되돌리는 연산</td><td class="ans" tabindex="0">REDO / UNDO</td></tr><tr><td>트랜잭션이 데이터에 접근하는 동안 다른 트랜잭션이 접근하지 못하게 잠그는 병행 제어 기법</td><td class="ans" tabindex="0">로킹(Locking)</td></tr><tr><td>잠금을 거는 단계와 푸는 단계를 나누어 직렬 가능성을 보장하는 기법</td><td class="ans" tabindex="0">2단계 로킹(2PL)</td></tr><tr><td>한꺼번에 잠그는 데이터의 크기</td><td class="ans" tabindex="0">로킹 단위</td></tr><tr><td>성능을 위해 정규화된 테이블을 합치거나 중복을 허용하는 작업</td><td class="ans" tabindex="0">반정규화</td></tr><tr><td>큰 테이블을 범위, 해시, 목록 등으로 나누어 관리하는 기법</td><td class="ans" tabindex="0">파티셔닝</td></tr><tr><td>대량의 데이터에서 숨은 규칙이나 관계를 찾아내는 기술</td><td class="ans" tabindex="0">데이터 마이닝</td></tr><tr><td>다차원 데이터를 대화식으로 분석하는 기술로, 롤업·드릴다운·슬라이스 연산을 쓰는 것</td><td class="ans" tabindex="0">OLAP</td></tr><tr><td>정해진 표 구조 없이 키-값, 문서, 그래프 등으로 저장하는 비관계형 데이터베이스</td><td class="ans" tabindex="0">NoSQL</td></tr></tbody></table></div></div><p><strong>네트워크</strong></p><div class="tw"><table class="gl"><thead><tr><th>설명</th><th>용어</th></tr></thead><tbody><tr><td>IP 주소로 MAC 주소를 알아내는 프로토콜 / MAC 주소로 IP 주소를 알아내는 프로토콜</td><td class="ans" tabindex="0">ARP / RARP</td></tr><tr><td>IP 통신 중 생긴 오류나 상태를 알려 주는 프로토콜로 ping이 쓰는 것</td><td class="ans" tabindex="0">ICMP</td></tr><tr><td>연결을 맺고 순서와 신뢰성을 보장하는 전송 계층 프로토콜 / 연결 없이 빠르게 보내는 전송 계층 프로토콜</td><td class="ans" tabindex="0">TCP / UDP</td></tr><tr><td>IP 주소를 자동으로 나누어 주는 프로토콜</td><td class="ans" tabindex="0">DHCP</td></tr><tr><td>사설 IP 주소를 공인 IP 주소로 바꿔 주는 기술</td><td class="ans" tabindex="0">NAT</td></tr><tr><td>도메인 이름을 IP 주소로 바꿔 주는 시스템</td><td class="ans" tabindex="0">DNS</td></tr><tr><td>네트워크 장비의 상태를 관리하고 감시하는 프로토콜</td><td class="ans" tabindex="0">SNMP</td></tr><tr><td>홉 수로 경로를 정하고 최대 15홉까지만 지원하는 거리 벡터 라우팅 프로토콜</td><td class="ans" tabindex="0">RIP</td></tr><tr><td>링크 상태를 바탕으로 다익스트라 알고리즘으로 최단 경로를 구하는 라우팅 프로토콜</td><td class="ans" tabindex="0">OSPF</td></tr><tr><td>자율 시스템(AS) 사이의 경로를 정하는 외부 라우팅 프로토콜</td><td class="ans" tabindex="0">BGP</td></tr><tr><td>2계층에서 MAC 주소로 프레임을 전달하는 장비 / 3계층에서 IP 주소로 경로를 정하는 장비</td><td class="ans" tabindex="0">스위치(브리지) / 라우터</td></tr><tr><td>IPv4와 IPv6를 함께 쓰려고 한 장비에 두 프로토콜을 모두 올리는 전환 기술</td><td class="ans" tabindex="0">듀얼 스택</td></tr><tr><td>IPv6의 주소 길이와 전송 방식 3가지</td><td class="ans" tabindex="0">128비트, 유니캐스트·멀티캐스트·애니캐스트</td></tr><tr><td>오류가 난 프레임부터 뒤의 것을 모두 다시 보내는 방식 / 오류가 난 프레임만 다시 보내는 방식</td><td class="ans" tabindex="0">Go-Back-N ARQ / Selective Repeat ARQ</td></tr><tr><td>받는 쪽이 처리할 수 있는 만큼만 보내도록 창 크기로 조절하는 흐름 제어 방식</td><td class="ans" tabindex="0">슬라이딩 윈도</td></tr><tr><td>공중망에 암호화된 통로를 만들어 전용선처럼 쓰는 기술</td><td class="ans" tabindex="0">VPN</td></tr><tr><td>네트워크 계층에서 인증(AH)과 암호화(ESP)를 제공하는 보안 프로토콜</td><td class="ans" tabindex="0">IPSec</td></tr><tr><td>기지국 없이 단말기끼리 스스로 망을 이루는 네트워크</td><td class="ans" tabindex="0">애드혹(Ad-hoc) 네트워크</td></tr><tr><td>제어 기능을 장비에서 떼어 내 소프트웨어로 망 전체를 제어하는 기술</td><td class="ans" tabindex="0">SDN</td></tr><tr><td>사물 인터넷에서 쓰는, 발행과 구독 방식의 가벼운 메시지 프로토콜</td><td class="ans" tabindex="0">MQTT</td></tr></tbody></table></div></div><p><strong>보안</strong></p><div class="tw"><table class="gl"><thead><tr><th>설명</th><th>용어</th></tr></thead><tbody><tr><td>암호화와 복호화에 같은 키를 쓰는 방식 / 서로 다른 키(공개키, 개인키)를 쓰는 방식</td><td class="ans" tabindex="0">대칭키(비밀키) 암호 / 비대칭키(공개키) 암호</td></tr><tr><td>DES를 대신해 미국 표준이 된 대칭키 블록 암호(블록 128비트, 키 128·192·256비트)</td><td class="ans" tabindex="0">AES</td></tr><tr><td>한국인터넷진흥원(KISA)이 개발한 128비트 블록 암호</td><td class="ans" tabindex="0">SEED</td></tr><tr><td>국가정보원과 산학연이 함께 개발한 블록 암호</td><td class="ans" tabindex="0">ARIA</td></tr><tr><td>큰 수의 소인수분해가 어렵다는 점을 이용한 공개키 암호</td><td class="ans" tabindex="0">RSA</td></tr><tr><td>타원 곡선 위의 이산 대수 문제를 이용해 짧은 키로도 안전한 공개키 암호</td><td class="ans" tabindex="0">ECC</td></tr><tr><td>비밀키를 직접 보내지 않고 두 사람이 같은 키를 만들어 내는 키 교환 방식</td><td class="ans" tabindex="0">디피-헬만(Diffie-Hellman)</td></tr><tr><td>임의 길이의 입력을 고정 길이 값으로 바꾸고 거꾸로 되돌릴 수 없는 함수(예: SHA-256, MD5)</td><td class="ans" tabindex="0">해시 함수</td></tr><tr><td>같은 비밀번호가 같은 해시가 되지 않게 덧붙이는 임의의 값</td><td class="ans" tabindex="0">솔트(Salt)</td></tr><tr><td>데이터 소유자가 접근 권한을 정하는 접근 통제 / 보안 등급을 견주어 정하는 접근 통제 / 역할에 따라 정하는 접근 통제</td><td class="ans" tabindex="0">DAC / MAC / RBAC</td></tr><tr><td>기밀성을 지키려고 위 등급은 읽지 못하고 아래 등급에는 쓰지 못하게 한 접근 통제 모델</td><td class="ans" tabindex="0">벨-라파듈라 모델</td></tr><tr><td>무결성을 지키려고 만든 접근 통제 모델</td><td class="ans" tabindex="0">비바(Biba) 모델</td></tr><tr><td>연결 요청(SYN)만 잔뜩 보내고 응답하지 않아 서버의 대기 큐를 가득 채우는 공격</td><td class="ans" tabindex="0">SYN 플러딩</td></tr><tr><td>출발지를 공격 대상으로 속인 ICMP 요청을 브로드캐스트로 보내 응답이 한곳에 몰리게 하는 공격</td><td class="ans" tabindex="0">스머프(Smurf) 공격</td></tr><tr><td>패킷을 나눌 때 위치 값(오프셋)을 어긋나게 해 다시 맞추다가 오류가 나게 하는 공격</td><td class="ans" tabindex="0">티어드롭(Teardrop)</td></tr><tr><td>규격보다 훨씬 큰 ICMP 패킷을 보내 시스템을 멈추게 하는 공격</td><td class="ans" tabindex="0">죽음의 핑(Ping of Death)</td></tr><tr><td>네트워크를 지나가는 패킷을 몰래 엿보는 공격 / 주소나 신원을 속이는 공격</td><td class="ans" tabindex="0">스니핑 / 스푸핑</td></tr><tr><td>이미 인증된 사용자의 세션을 가로채는 공격</td><td class="ans" tabindex="0">세션 하이재킹</td></tr><tr><td>웹 페이지에 악성 스크립트를 심어 방문자의 브라우저에서 실행되게 하는 공격</td><td class="ans" tabindex="0">XSS(크로스 사이트 스크립팅)</td></tr><tr><td>로그인한 사용자가 자기 뜻과 상관없이 공격자가 정한 요청을 보내게 만드는 공격</td><td class="ans" tabindex="0">CSRF(사이트 간 요청 위조)</td></tr><tr><td>정해진 메모리 크기보다 많은 데이터를 넣어 옆 영역을 덮어쓰는 공격</td><td class="ans" tabindex="0">버퍼 오버플로</td></tr><tr><td>파일을 암호화하고 풀어 주는 대가로 돈을 요구하는 악성코드</td><td class="ans" tabindex="0">랜섬웨어</td></tr><tr><td>취약점이 알려져 패치가 나오기 전에 그 취약점을 노리는 공격</td><td class="ans" tabindex="0">제로데이 공격</td></tr><tr><td>사람의 심리와 신뢰를 이용해 정보를 얻어 내는 공격</td><td class="ans" tabindex="0">사회 공학</td></tr><tr><td>해시 값과 원래 값의 짝을 미리 계산해 둔 표로 비밀번호를 찾아내는 공격</td><td class="ans" tabindex="0">레인보우 테이블 공격</td></tr><tr><td>시스템에 숨어 관리자 권한을 얻고 흔적을 감추는 도구 모음</td><td class="ans" tabindex="0">루트킷</td></tr><tr><td>침입을 탐지하는 시스템 / 탐지한 뒤 차단까지 하는 시스템</td><td class="ans" tabindex="0">IDS / IPS</td></tr><tr><td>웹 공격(SQL 삽입, XSS 등)을 막는 데 특화된 방화벽</td><td class="ans" tabindex="0">웹 방화벽(WAF)</td></tr><tr><td>여러 보안 장비의 로그와 이벤트를 모아 연관 분석하는 통합 보안 관제 솔루션</td><td class="ans" tabindex="0">SIEM</td></tr><tr><td>내부 정보가 밖으로 새어 나가는 것을 막는 솔루션</td><td class="ans" tabindex="0">DLP</td></tr></tbody></table></div></div><p><strong>운영체제</strong></p><div class="tw"><table class="gl"><thead><tr><th>설명</th><th>용어</th></tr></thead><tbody><tr><td>준비 큐에 들어온 순서대로 처리하는 스케줄링 / 실행 시간이 짧은 것부터 처리하는 스케줄링</td><td class="ans" tabindex="0">FCFS / SJF</td></tr><tr><td>시간 할당량만큼씩 돌아가며 처리하는 선점 스케줄링</td><td class="ans" tabindex="0">라운드 로빈(RR)</td></tr><tr><td>남은 실행 시간이 가장 짧은 프로세스를 먼저 처리하는 선점 스케줄링</td><td class="ans" tabindex="0">SRT</td></tr><tr><td>가장 오래 쓰이지 않은 페이지를 내보내는 기법 / 쓰인 횟수가 가장 적은 페이지를 내보내는 기법</td><td class="ans" tabindex="0">LRU / LFU</td></tr><tr><td>현재 헤드 위치에서 가장 가까운 요청부터 처리하는 디스크 스케줄링</td><td class="ans" tabindex="0">SSTF</td></tr><tr><td>헤드가 한 방향으로 끝까지 가며 처리하고 방향을 바꾸는 디스크 스케줄링</td><td class="ans" tabindex="0">SCAN</td></tr><tr><td>프로세스가 일정 시간 동안 자주 참조하는 페이지들의 집합</td><td class="ans" tabindex="0">워킹 셋(Working Set)</td></tr><tr><td>여러 프로세스가 함께 쓰는 자원 중 한 번에 하나만 들어가야 하는 코드 구역</td><td class="ans" tabindex="0">임계 구역</td></tr><tr><td>P 연산과 V 연산으로 공유 자원 접근을 조절하는 동기화 도구</td><td class="ans" tabindex="0">세마포어</td></tr><tr><td>교착상태를 피하려고 자원을 주기 전에 안전한 상태인지 따져 보는 알고리즘</td><td class="ans" tabindex="0">은행원 알고리즘</td></tr><tr><td>프로세스의 상태, 번호, 레지스터 값 등을 담아 두는 자료 구조</td><td class="ans" tabindex="0">PCB(프로세스 제어 블록)</td></tr><tr><td>CPU를 다른 프로세스에 넘기려고 현재 상태를 저장하고 다음 상태를 불러오는 작업</td><td class="ans" tabindex="0">문맥 교환</td></tr><tr><td>데이터를 둘로 나누어 저장해 빠르지만 복구가 안 되는 RAID / 똑같이 두 번 저장하는 RAID / 패리티를 여러 디스크에 나누어 저장하는 RAID</td><td class="ans" tabindex="0">RAID 0 / RAID 1 / RAID 5</td></tr><tr><td>운영체제 위에 가상 머신을 여러 개 띄울 수 있게 해 주는 소프트웨어</td><td class="ans" tabindex="0">하이퍼바이저</td></tr></tbody></table></div></div><p><strong>인터페이스와 신기술</strong></p><div class="tw"><table class="gl"><thead><tr><th>설명</th><th>용어</th></tr></thead><tbody><tr><td>시스템들을 중앙의 허브를 거쳐 잇는 EAI 방식 / 시스템 사이에 미들웨어(버스)를 두어 잇는 EAI 방식</td><td class="ans" tabindex="0">허브 앤 스포크 / 메시지 버스</td></tr><tr><td>서비스 단위로 느슨하게 묶어 여러 시스템을 잇는 통합 방식(버스 구조)</td><td class="ans" tabindex="0">ESB</td></tr><tr><td>속성과 값의 쌍으로 데이터를 나타내는 가벼운 교환 형식</td><td class="ans" tabindex="0">JSON</td></tr><tr><td>HTTP 메서드와 주소(URI)로 자원을 다루는 웹 서비스 방식</td><td class="ans" tabindex="0">REST</td></tr><tr><td>웹 서비스의 이름, 위치, 호출 방법을 XML로 적은 언어</td><td class="ans" tabindex="0">WSDL</td></tr><tr><td>가상 서버, 저장 공간 같은 기반 시설을 빌려 쓰는 클라우드 / 개발 환경을 빌려 쓰는 클라우드 / 완성된 소프트웨어를 빌려 쓰는 클라우드</td><td class="ans" tabindex="0">IaaS / PaaS / SaaS</td></tr><tr><td>거래 기록을 블록으로 묶어 여러 참여자가 나누어 보관하는 분산 원장 기술</td><td class="ans" tabindex="0">블록체인</td></tr><tr><td>현실의 사물을 가상 공간에 똑같이 만들어 모의실험하는 기술</td><td class="ans" tabindex="0">디지털 트윈</td></tr><tr><td>데이터가 생기는 곳 가까이에서 처리해 지연을 줄이는 컴퓨팅</td><td class="ans" tabindex="0">엣지 컴퓨팅</td></tr><tr><td>큰 서비스를 독립적으로 배포할 수 있는 작은 서비스들로 쪼개는 아키텍처</td><td class="ans" tabindex="0">마이크로서비스 아키텍처(MSA)</td></tr><tr><td>개발과 운영을 하나로 묶어 빠르게 배포하는 문화와 방식</td><td class="ans" tabindex="0">데브옵스(DevOps)</td></tr><tr><td>애플리케이션과 실행 환경을 묶어 어디서나 똑같이 돌리는 가벼운 가상화 기술</td><td class="ans" tabindex="0">컨테이너(도커)</td></tr><tr><td>대용량 데이터를 여러 컴퓨터에 나누어 저장하고 처리하는 오픈소스 프레임워크</td><td class="ans" tabindex="0">하둡(Hadoop)</td></tr><tr><td>사람이 하던 반복적인 컴퓨터 업무를 소프트웨어 로봇이 대신하게 하는 기술</td><td class="ans" tabindex="0">RPA</td></tr><tr><td>범죄 수사를 위해 디지털 기기에서 증거를 모으고 분석하는 기술</td><td class="ans" tabindex="0">디지털 포렌식</td></tr><tr><td>저전력, 근거리의 무선 통신 기술로 홈 네트워크와 센서망에 쓰이는 것</td><td class="ans" tabindex="0">지그비(Zigbee)</td></tr></tbody></table></div></div><h3 id="답안-작성-요령">답안 작성 요령</h3>
-<ol><li><p>출력 결과는 <strong>공백과 줄바꿈까지</strong> 프로그램이 출력하는 그대로 씁니다.</p></li><li><p>문자열 출력에 따옴표를 붙이지 않습니다. Python 리스트는 <code>[1, 2, 3]</code>처럼 대괄호까지 씁니다.</p></li><li><p>모르는 문제도 비워 두지 말고, 핵심 키워드라도 씁니다.</p></li><li><p>문제은행 앱의 <strong>실기 모드</strong>에서 코드·SQL·단답을 직접 입력하며 연습하고, 모의고사에서 60점 이상이 안정적으로 나올 때까지 반복합니다.</p></li></ol>
-<h2 id="최근-실기-기출-경향-보충-20252026">최근 실기 기출 경향 보충 (2025~2026)</h2>
-<p>최근 회차 복원 자료에서 확인된 유형 중 위 정리에 없던 것을 모았습니다. 2026년 1회 실기는 코딩 11문제(C 2, Java 3, Python 2, SQL 4)와 이론 9문제로 구성되었고, 단순 반복문보다 여러 개념을 한 문제에 묶는 유형이 늘었습니다.</p>
-<h3 id="c-포인터-심화">C: 포인터 심화</h3>
-<ul><li><p><strong>함수 포인터</strong>: <code>int (*f)(int, int) = add;</code> 로 선언하고 <code>f(3, 4)</code> 로 호출. 함수 이름이 곧 함수의 주소</p></li><li><p><strong>포인터를 반환하는 함수</strong>: <code>int* next(int *p) { return p + 1; }</code> 처럼 주소를 돌려받아 역참조</p></li><li><p><strong>배열 포인터</strong>: <code>int (*p)[3] = m;</code> 은 원소 3개짜리 행을 가리킴. <code>p + 1</code> 은 다음 행, <code>*(*(p+1)+2)</code> 는 <code>m[1][2]</code>. <code>int *p[3]</code> 은 포인터 3개짜리 배열(포인터 배열)로 전혀 다름</p></li><li><p><strong>sizeof 함정</strong>: main에서 <code>sizeof(arr)</code> 는 배열 전체 바이트, 함수 매개변수 <code>int arr[]</code> 는 포인터이므로 <code>sizeof(arr)</code> 는 포인터 크기</p></li><li><p><strong>구조체 포인터로 만든 트리·연결 리스트</strong>: 먼저 그림으로 연결 관계를 그린 뒤 재귀 순서대로 따라감</p></li><li><p><strong>서식 지정자</strong>: <code>%x</code> 16진수 소문자(26 → 1a), <code>%X</code> 대문자(255 → FF), <code>%o</code> 8진수, <code>%5d</code> 5칸 오른쪽 정렬, <code>%-5d</code> 왼쪽 정렬</p></li></ul>
-<h3 id="java-개념-묶음형">Java: 개념 묶음형</h3>
-<ul><li><p><strong>오버로딩 + 오버라이딩이 함께 나오면</strong>: 어떤 메서드 시그니처를 쓸지는 컴파일 시점에 인자의 <strong>선언 타입</strong>으로 정하고, 그 메서드 중 누구의 것을 실행할지는 실행 시점에 <strong>실제 객체</strong>로 정함</p></li><li><p><strong>필드는 오버라이딩되지 않음</strong>: 부모와 자식에 같은 이름의 필드가 있으면 메서드가 정의된 클래스의 필드를 씀(super.print() 안에서는 부모 필드)</p></li><li><p><strong>출력 사이 공백</strong>: <code>System.out.print</code> 는 줄바꿈 없이 이어서 출력. 답안에 공백을 넣으면 오답</p></li></ul>
-<h3 id="python-복사와-순회">Python: 복사와 순회</h3>
-<ul><li><p><strong>대입 vs 얕은 복사 vs 깊은 복사</strong>: <code>b = a</code> 는 같은 객체, <code>a[:]</code>·<code>a.copy()</code>·<code>list(a)</code> 는 얕은 복사(안쪽 리스트는 공유), <code>copy.deepcopy(a)</code> 는 안쪽까지 새로 만듦</p></li><li><p><strong>음수 간격 슬라이싱</strong>: <code>a[::-2]</code> 는 끝에서부터 두 칸씩 거꾸로</p></li><li><p><strong>순회 도구</strong>: <code>d.items()</code> 로 키·값 함께, <code>enumerate()</code> 로 번호와 값, <code>zip()</code> 으로 여러 리스트를 짝지어 순회</p></li><li><p><strong>f-string</strong>: <code>f&#39;{x:03d}&#39;</code> → 007, <code>f&#39;{y:.2f}&#39;</code> → 소수 둘째 자리, <code>f&#39;{s:&gt;5}&#39;</code> → 5칸 오른쪽 정렬</p></li></ul>
-<h3 id="sql-결과-추적의-함정">SQL: 결과 추적의 함정</h3>
-<ul><li><p><strong>RIGHT OUTER JOIN</strong>: 오른쪽 테이블의 모든 행이 남고, 짝이 없는 왼쪽 열은 NULL</p></li><li><p><strong>상관 서브쿼리</strong>: 바깥 행마다 안쪽 쿼리를 다시 계산. 바깥 테이블의 열을 안쪽에서 참조함</p></li><li><p><strong>NULL 규칙</strong>: COUNT(*)는 NULL 포함, COUNT(열)·SUM·AVG는 NULL 제외. 행이 하나도 없으면 AVG·SUM은 NULL, COUNT는 0. NULL과의 비교(&gt;, =)는 참이 아니므로 WHERE에서 빠짐</p></li><li><p><strong>CREATE DOMAIN</strong>: <code>CREATE DOMAIN 성별 CHAR(1) DEFAULT &#39;M&#39; CONSTRAINT VALID_성별 CHECK (VALUE IN (&#39;M&#39;, &#39;F&#39;));</code> 형식. VALUE는 들어올 값</p></li></ul>
-<h3 id="네트워크-서브넷-계산-순서">네트워크: 서브넷 계산 순서</h3>
-<ol><li><p>프리픽스로 마스크를 구한다: /26 → 255.255.255.192, /22 → 255.255.252.0</p></li><li><p><strong>블록 크기 = 256 − 마스크가 끊긴 옥텟 값</strong>: /26이면 256 − 192 = 64, /22면 세 번째 옥텟에서 256 − 252 = 4</p></li><li><p>서브넷 시작 주소는 블록 크기의 배수: /26이면 .0, .64, .128, .192</p></li><li><p>각 서브넷의 첫 주소 = 네트워크 주소, 마지막 주소 = 브로드캐스트, 그 사이가 호스트용</p></li><li><p><strong>호스트 수 = 2^(32 − 프리픽스) − 2</strong>: /27 → 30개, /28 → 14개</p></li><li><p>서브넷을 2개로 나누면 1비트, 4개면 2비트를 더 빌림: /27을 2개로 → /28</p></li></ol>
-<p>예) 192.168.1.0/26의 두 번째 서브넷은 192.168.1.64 ~ 192.168.1.127, 호스트용은 .65 ~ .126, 브로드캐스트는 .127입니다.</p><figure class="dg"><div class="dgw"><svg viewBox="0 0 694 146" role="img" aria-label="/26 서브넷 4개의 주소 범위" xmlns="http://www.w3.org/2000/svg"><text x="20" y="20" text-anchor="start" class="b">192.168.1.0/24 를 /26 으로 나누면 64개씩 4블록</text><rect x="20" y="34" width="159" height="44" rx="6" class="bx"/><text x="99.5" y="61" text-anchor="middle" class="b">.0 ~ .63</text><text x="22" y="98" text-anchor="start" class="s">네트워크 .0</text><text x="22" y="116" text-anchor="start" class="s">호스트 .1 ~ .62 (62개)</text><text x="22" y="134" text-anchor="start" class="s">브로드캐스트 .63</text><rect x="185" y="34" width="159" height="44" rx="6" class="bx"/><text x="264.5" y="61" text-anchor="middle" class="b">.64 ~ .127</text><text x="187" y="98" text-anchor="start" class="s">네트워크 .64</text><text x="187" y="116" text-anchor="start" class="s">호스트 .65 ~ .126 (62개)</text><text x="187" y="134" text-anchor="start" class="s">브로드캐스트 .127</text><rect x="350" y="34" width="159" height="44" rx="6" class="bx"/><text x="429.5" y="61" text-anchor="middle" class="b">.128 ~ .191</text><text x="352" y="98" text-anchor="start" class="s">네트워크 .128</text><text x="352" y="116" text-anchor="start" class="s">호스트 .129 ~ .190 (62개)</text><text x="352" y="134" text-anchor="start" class="s">브로드캐스트 .191</text><rect x="515" y="34" width="159" height="44" rx="6" class="bx"/><text x="594.5" y="61" text-anchor="middle" class="b">.192 ~ .255</text><text x="517" y="98" text-anchor="start" class="s">네트워크 .192</text><text x="517" y="116" text-anchor="start" class="s">호스트 .193 ~ .254 (62개)</text><text x="517" y="134" text-anchor="start" class="s">브로드캐스트 .255</text></svg></div><figcaption>블록의 첫 주소는 네트워크 주소, 마지막 주소는 브로드캐스트 주소라 호스트에 줄 수 없습니다</figcaption></figure>
-<h3 id="정규형-판정-순서">정규형 판정 순서</h3>
-<ol><li><p>후보키를 찾는다(모든 속성을 결정하는 최소 속성 집합)</p></li><li><p>키가 아닌 속성이 후보키의 <strong>일부</strong>에 종속되면 2NF 위반</p></li><li><p>키가 아닌 속성이 키가 아닌 다른 속성에 종속되면(이행) 3NF 위반</p></li><li><p>결정자 중 <strong>후보키가 아닌 것</strong>이 하나라도 있으면 BCNF 위반</p></li></ol>
-<p>예) 수강(학번, 과목, 교수), 키 (학번, 과목), 종속 (학번, 과목) → 교수, 교수 → 과목. 교수는 후보키가 아닌 결정자이므로 BCNF는 아니고, 과목은 키의 일부라 3NF는 만족합니다. 답은 제3정규형.</p>
-<h3 id="이론-추가-키워드">이론 추가 키워드</h3>
-<ul><li><p><strong>HDLC</strong>: 프레임 구조(플래그, 주소, 제어, 정보, FCS, 플래그). 프레임 종류 I(정보 전송), S(감독: 흐름·오류 제어), U(비번호: 링크 설정·해제). 동작 모드 NRM(정규 응답, 주국 허가 필요), ARM(비동기 응답, 종국이 허가 없이 전송), ABM(비동기 균형, 혼합국끼리 대등)</p></li><li><p><strong>사이버 킬체인</strong>: 록히드 마틴의 7단계 공격 모델. 정찰 → 무기화 → 전달 → 익스플로잇 → 설치 → 명령·제어(C2) → 목표 실행</p></li><li><p><strong>경쟁 조건(Race Condition) 공격</strong>: 임시 파일을 심볼릭 링크로 바꿔치기해 권한 있는 프로그램이 다른 파일을 수정하게 함</p></li><li><p><strong>UML 패키지 다이어그램</strong>: 요소를 패키지로 묶고 패키지 간 의존 관계(«import», «access»)를 표현하는 구조 다이어그램</p></li><li><p><strong>동등 분할 = 동치 분할(Equivalence Partitioning)</strong>: 같은 개념을 두 이름으로 부르니 둘 다 알아 두기</p></li></ul>
-<p>출처: <a href="https://goodinfo.leedolife.com/2026-1st-information-processing-engineer-practical/">2026년 1회 실기 복원 분석</a> · <a href="https://goodinfo.leedolife.com/information-processing-engineer-practical-2026-2/">2026년 2회 실기 복원 분석</a></p>
-<h2 id="문제은행-보기-용어-정리">문제은행 보기 용어 정리</h2>
+<p><strong>보안 추가</strong></p><ul><li><p><strong>Secure OS(보안 운영체제)</strong>: 운영체제 커널에 보안 기능(보안 커널)을 더한 것. 참조 모니터가 모든 접근을 검사하며, 참조 모니터의 3가지 특징은 격리성(Isolation), 검증 가능성(Verifiability), 완전성(Completeness). 보안 기능: 식별과 인증, 임의·강제 접근 통제, 객체 재사용 보호, 완전한 조정, 신뢰 경로, 감사 기록</p></li><li><p><strong>블루투스 공격</strong>: 블루재킹(스팸 메시지를 뿌림) / 블루스나핑(취약점으로 장비의 파일에 접근) / 블루버그(연결 관리의 약점을 이용해 원격 조종) / 블루프린팅(공격할 장치를 검색)</p></li><li><p><strong>네트워크 공격 추가</strong>: 스위치 재밍(MAC 주소 테이블을 넘치게 해 스위치가 허브처럼 동작하게 함) / ARP 스푸핑(가짜 ARP 응답으로 MAC 주소를 속임) / Evil Twin(정상 AP처럼 꾸민 가짜 무선 AP) / 스턱스넷(산업 제어 시스템을 노린 웜) / 그레이웨어(악성은 아니지만 사용자에게 불편을 주는 프로그램)</p></li><li><p><strong>도구와 단체</strong>: OWASP(웹 취약점을 연구하는 비영리 단체, 10대 취약점 발표) / nmap(포트 스캔 도구) / tcpdump·Wireshark(패킷 수집·분석) / DPI(패킷의 내용까지 검사하는 기술)</p></li><li><p><strong>양자 암호 키 분배(QKD)</strong>: 양자의 성질을 이용해 비밀키를 나눠 갖는 기술. 도청하면 양자 상태가 바뀌어 들킴</p></li><li><p><strong>시큐어 코딩: 보안 기능</strong>: 적절한 인증 없이 중요 기능 허용, 부적절한 인가, 취약한 암호화 알고리즘 사용, 하드코드된 비밀번호, 중요 정보의 평문 저장·전송</p></li><li><p><strong>시큐어 코딩: 에러 처리</strong>: 오류 메시지를 통한 정보 노출, 오류 상황 대응 부재, 부적절한 예외 처리</p></li><li><p><strong>시큐어 코딩: 캡슐화</strong>: 데이터와 기능을 충분히 감추지 않아 생기는 약점. 잘못된 세션에 의한 정보 노출, 제거되지 않고 남은 디버그 코드, 시스템 데이터 정보 노출, public 메서드가 private 배열을 그대로 반환, private 배열에 public 데이터 할당</p></li><li><p><strong>시큐어 코딩: API 오용</strong>: DNS 조회(lookup) 결과에 의존한 보안 결정, 취약한 API 사용</p></li><li><p><strong>SW 개발 보안 관련 법과 기관</strong>: 개인정보 보호법, 정보통신망법, 신용정보법 / 행정안전부(정책 총괄), 한국인터넷진흥원 KISA(가이드 개발·교육)</p></li></ul><p><strong>신기술 용어 추가 2</strong></p><div class="tw"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody><tr><td>N-Screen</td><td>하나의 콘텐츠를 여러 기기(TV, PC, 휴대폰)에서 이어서 이용</td></tr><tr><td>스마트 그리드</td><td>전력망에 정보 기술을 더해 공급자와 소비자가 실시간으로 정보를 주고받는 지능형 전력망</td></tr><tr><td>Zing</td><td>10cm 이내 거리에서 초고속으로 데이터를 주고받는 근접 무선 통신</td></tr><tr><td>BLE</td><td>저전력 블루투스</td></tr><tr><td>WDM</td><td>파장이 다른 여러 빛을 한 광섬유에 실어 보내는 파장 분할 다중화</td></tr><tr><td>트러스트존(TrustZone)</td><td>프로세서 안에 일반 구역과 보안 구역을 나눠 두는 하드웨어 보안 기술</td></tr><tr><td>타이포스쿼팅</td><td>주소를 잘못 입력하는 실수를 노려 비슷한 도메인을 미리 등록해 두는 것</td></tr><tr><td>Tajo</td><td>하둡 기반의 분산 데이터 웨어하우스</td></tr><tr><td>OpenStack</td><td>클라우드 인프라(IaaS)를 구축하는 오픈소스</td></tr><tr><td>PaaS-TA</td><td>국내에서 개발한 개방형 클라우드 플랫폼</td></tr><tr><td>Scrapy</td><td>파이썬 기반 웹 크롤링 프레임워크</td></tr><tr><td>TensorFlow</td><td>구글이 만든 기계 학습 오픈소스 라이브러리</td></tr></tbody></table></div><p><strong>프로젝트 관리 계산</strong></p><p><strong>임계 경로</strong>는 시작에서 끝까지 가는 모든 경로의 소요일을 더해 가장 긴 것을 고릅니다.</p><figure class="dg"><div class="dgw"><svg viewBox="0 0 670 226" role="img" aria-label="임계 경로 예시 그래프" xmlns="http://www.w3.org/2000/svg"><defs><marker id="cpa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fm"/></marker><marker id="cpb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="fa"/></marker></defs><line x1="80.3" y1="111.6" x2="207.8" y2="59.1" class="ln" marker-end="url(#cpa)"/><text x="149.4" y="103.3" text-anchor="middle" class="s">A 3일</text><line x1="80.3" y1="128.4" x2="207.8" y2="180.9" class="ac" marker-end="url(#cpb)"/><text x="138.7" y="172.6" text-anchor="middle" class="b">B 2일</text><line x1="250.6" y1="57.6" x2="397.5" y2="111.7" class="ln" marker-end="url(#cpa)"/><text x="319.2" y="102.8" text-anchor="middle" class="s">C 4일</text><line x1="250.6" y1="182.4" x2="397.5" y2="128.3" class="ac" marker-end="url(#cpb)"/><text x="328.9" y="173.5" text-anchor="middle" class="b">D 6일</text><line x1="251.9" y1="47.5" x2="396.2" y2="30.8" class="ln" marker-end="url(#cpa)"/><text x="325.6" y="58.0" text-anchor="middle" class="s">E 6일</text><line x1="442.0" y1="120.0" x2="586.0" y2="120.0" class="ac" marker-end="url(#cpb)"/><text x="514.0" y="139.0" text-anchor="middle" class="b">F 3일</text><line x1="439.8" y1="37.6" x2="588.4" y2="109.5" class="ln" marker-end="url(#cpa)"/><text x="508.0" y="91.2" text-anchor="middle" class="s">G 1일</text><circle cx="60" cy="120" r="20" class="bx"/><text x="60" y="125" text-anchor="middle" class="b">1</text><circle cx="230" cy="50" r="20" class="bx"/><text x="230" y="55" text-anchor="middle" class="b">2</text><circle cx="230" cy="190" r="20" class="bx"/><text x="230" y="195" text-anchor="middle" class="b">3</text><circle cx="420" cy="120" r="20" class="bx"/><text x="420" y="125" text-anchor="middle" class="b">4</text><circle cx="420" cy="28" r="20" class="bx"/><text x="420" y="33" text-anchor="middle" class="b">5</text><circle cx="610" cy="120" r="20" class="bx"/><text x="610" y="125" text-anchor="middle" class="b">6</text></svg></div><figcaption>경로별 소요일: B→D→F = 11일 / A→E→G = 10일 / A→C→F = 10일 · 가장 긴 경로(파란 선)가 임계 경로이고 그 길이가 전체 기간입니다</figcaption></figure><p>위 예에서 전체 기간은 11일입니다. 임계 경로 위의 작업이 하루 늦어지면 전체가 하루 늦어집니다.</p><ul><li><p><strong>가용도 계산 예</strong>: MTTF 90시간, MTTR 10시간이면 MTBF = 100시간, 가용도 = 90 ÷ 100 = 90%</p></li></ul><h2 id="문제은행-보기-용어-정리">문제은행 보기 용어 정리</h2>
 <p>문제은행의 정답·오답 보기에 나오지만 위 정리에 설명이 없던 실제 용어들입니다. 오답 보기도 다른 문제에서는 정답이 될 수 있으니 뜻을 알아 두세요.</p>
 <h3 id="1과목">1과목</h3>
 <ul><li><p><strong>테스트 원리 추가</strong>: 정황(내장) 의존성 — 소프트웨어 특성·환경에 따라 테스트 방법을 달리해야 함. 파레토 법칙 = 결함 집중</p></li><li><p><strong>테스트 베드</strong>: 테스트를 수행하는 하드웨어·소프트웨어 환경. <strong>테스트 스크립트</strong>: 테스트 절차를 자동 실행하도록 작성한 코드</p></li><li><p><strong>디버깅</strong>: 테스트로 발견한 오류의 원인을 찾아 수정하는 작업(테스트는 오류를 찾는 것)</p></li><li><p><strong>SCM(소프트웨어 형상관리)</strong>: Software Configuration Management의 약자</p></li><li><p><strong>마일스톤</strong>: 프로젝트 진행 중 주요 사건·완료 시점을 표시한 기준점</p></li><li><p><strong>RFP(제안 요청서)</strong>: 발주자가 요구사항을 정리해 개발 업체에 제안을 요청하는 문서</p></li><li><p><strong>데이터 포맷</strong>: YAML(들여쓰기 기반 설정 파일 형식), CSV(쉼표로 구분한 표 형식 텍스트)</p></li><li><p><strong>사용성 공학·인간공학</strong>: 사람이 쉽고 안전하게 사용하도록 제품을 설계하는 분야(감성공학과 구분)</p></li><li><p><strong>증강현실(AR)</strong>: 현실 화면 위에 가상 정보를 겹쳐 보여주는 기술. VR은 완전한 가상 공간</p></li></ul>
@@ -625,6 +274,7 @@ print(s.d, s.d[::-1][1:], sum(s.d[:2]))</code></pre><p class="try"><input type="
 </main>
 </div>
 <script>
+(function(){var m=["실기-시험-방식과-공부-순서", "실기-대비-노트", "코드-따라가기-방법", "c-언어-단골-함정", "java-단골-함정", "python-단골-함정", "sql-작성-템플릿", "종합-예제-변수-표로-따라가기", "단답형-대비", "단답형-빈출-용어집", "답안-작성-요령", "최근-실기-기출-경향-보충-20252026", "c-포인터-심화", "java-개념-묶음형", "python-복사와-순회", "sql-결과-추적의-함정", "네트워크-서브넷-계산-순서", "정규형-판정-순서", "이론-추가-키워드"],h=decodeURIComponent(location.hash.slice(1));if(h&&!document.getElementById(h)&&m.indexOf(h)>=0)location.replace("../silgi/"+location.hash)})();
 (function(){var K='jpc-note-check-v1',s={};try{s=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 document.querySelectorAll('main input[type=checkbox]').forEach(function(b){b.checked=!!s[b.id];
 b.addEventListener('change',function(){s[b.id]=b.checked;try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}})})})();
@@ -639,6 +289,8 @@ document.querySelectorAll('td.ans.show').forEach(function(c){c.classList.remove(
 document.querySelectorAll('td.ans').forEach(function(c){function s(){if(document.body.classList.contains('glhide'))c.classList.toggle('show')}c.onclick=s;c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();s()}})})}
 function openAll(){document.querySelectorAll('.ex details').forEach(function(d){d.open=true})}
 window.addEventListener('beforeprint',openAll);if(/[?&]print=1/.test(location.search))openAll()})();
+document.querySelectorAll('.ex .runbtn').forEach(function(b){if(!window.GisaRun){b.remove();return}b.onclick=function(){var x=b.closest('.ex'),pre=x.querySelector('pre');var host=document.createElement('div');pre.after(host);pre.hidden=true;
+GisaRun.mount(host,{lang:x.dataset.lang,code:x.dataset.code||pre.querySelector('code').textContent});b.remove()}});
 (function(){var b=document.getElementById('themeBtn'),r=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)');
 function dark(){return r.dataset.theme?r.dataset.theme==='dark':m.matches}
 function paint(){var d=dark(),l=d?'밝은 화면으로 바꾸기':'어두운 화면으로 바꾸기';b.innerHTML=d?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';b.setAttribute('aria-label',l);b.title=l}
