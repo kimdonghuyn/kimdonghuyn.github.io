@@ -51,6 +51,8 @@ body>header.top .tb{background:rgba(0,0,0,.18);border:0;border-radius:8px;paddin
 body>header.top a:focus-visible,body>header.top button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media (max-width:640px){body>header.top .wrap .gnav{order:3;flex-basis:100%;margin-left:0}body>header.top .gnav a{flex:1;padding:8px 4px;font-size:14px}}
 @media print{body>header.top{display:none}}
+.keys table{border-collapse:collapse;margin:8px 0;font-size:14.5px}.keys th,.keys td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line);font-weight:400}.keys th{color:var(--mute);white-space:nowrap}
+kbd{display:inline-block;min-width:1.7em;text-align:center;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--card);font:13px/1.5 ui-monospace,Consolas,monospace}
 </style>
 <script>try{var t=localStorage.getItem('jpc-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
@@ -71,7 +73,20 @@ body>header.top a:focus-visible,body>header.top button:focus-visible{outline:3px
 <div id="host"></div>
 <details id="ans" hidden><summary>정답 출력 보기</summary><pre id="anst"></pre></details>
 <p class="help">C와 Java는 실행할 때 코드가 외부 컴파일 서비스(Compiler Explorer)로 전송되고, Python과 SQL은 이 브라우저 안에서 실행됩니다.</p>
-<p class="help">단축키: Ctrl + Enter 로 실행합니다. 작성한 코드는 저장되지 않으니 남기고 싶으면 복사해 두세요.</p>
+<p class="help">작성한 코드는 저장되지 않으니 남기고 싶으면 복사해 두세요.</p>
+<details class="keys"><summary>단축키 보기</summary>
+<div class="tw"><table>
+<tr><th>실행</th><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd></td></tr>
+<tr><th>주석 켜고 끄기</th><td><kbd>Ctrl</kbd> + <kbd>/</kbd></td></tr>
+<tr><th>들여쓰기 / 내어쓰기</th><td><kbd>Tab</kbd> / <kbd>Shift</kbd> + <kbd>Tab</kbd></td></tr>
+<tr><th>줄 위아래로 옮기기</th><td><kbd>Alt</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></td></tr>
+<tr><th>줄 복제</th><td><kbd>Shift</kbd> + <kbd>Alt</kbd> + <kbd>↓</kbd></td></tr>
+<tr><th>줄 지우기</th><td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd></td></tr>
+<tr><th>같은 단어 하나씩 더 고르기</th><td><kbd>Ctrl</kbd> + <kbd>D</kbd></td></tr>
+<tr><th>되돌리기 / 다시 하기</th><td><kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Ctrl</kbd> + <kbd>Y</kbd></td></tr>
+</table></div>
+<p class="help">Mac 에서는 Ctrl 대신 ⌘ 를 씁니다. 괄호와 따옴표는 짝이 자동으로 닫힙니다.</p>
+</details>
 </main>
 <script src="../run.js"></script>
 <script src="examples.js"></script>

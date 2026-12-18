@@ -21,8 +21,11 @@
     if (!cmReady) {
       loadCss(CM + 'codemirror.min.css');
       cmReady = loadScript(CM + 'codemirror.min.js').then(function () {
-        return Promise.all([loadScript(CM + 'mode/clike/clike.min.js'), loadScript(CM + 'mode/python/python.min.js'), loadScript(CM + 'mode/sql/sql.min.js')]);
-      });
+        // 편집 보조 기능은 못 불러와도 편집기는 쓸 수 있게 실패를 넘긴다
+        var opt = function (f) { return loadScript(CM + f).catch(function () {}); };
+        return Promise.all([loadScript(CM + 'mode/clike/clike.min.js'), loadScript(CM + 'mode/python/python.min.js'), loadScript(CM + 'mode/sql/sql.min.js'),
+          opt('addon/edit/closebrackets.min.js'), opt('addon/edit/matchbrackets.min.js'), opt('addon/comment/comment.min.js'), opt('addon/search/searchcursor.min.js')]);
+      }).then(function () { return loadScript(CM + 'keymap/sublime.min.js').catch(function () {}); });
     }
     return cmReady;
   }
@@ -124,7 +127,7 @@
       '.rn-go{background:#2459c4;border-color:#2459c4;color:#fff}.rn-btn:disabled{opacity:.6;cursor:default}' +
       '.rn .CodeMirror{height:auto;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;line-height:1.6;background:var(--bg);color:var(--ink)}' +
       '.rn .CodeMirror-scroll{min-height:120px;max-height:70vh}.rn .CodeMirror-gutters{background:var(--card);border-right:1px solid var(--line)}' +
-      '.rn .CodeMirror-linenumber{color:var(--mute)}.rn .CodeMirror-cursor{border-left-color:var(--ink)}' +
+      '.rn .CodeMirror div.CodeMirror-cursor{border-left-color:var(--ink)}.rn .CodeMirror .CodeMirror-matchingbracket{color:inherit;background:rgba(36,89,196,.25);border-radius:2px}.rn .CodeMirror-linenumber{color:var(--mute)}.rn .CodeMirror-cursor{border-left-color:var(--ink)}' +
       '.rn .CodeMirror-selected,.rn .CodeMirror-focused .CodeMirror-selected{background:rgba(36,89,196,.28)}' +
       '.rn .CodeMirror .cm-keyword{color:#7b2fbf}.rn .CodeMirror .cm-number{color:#0a6b55}.rn .CodeMirror .cm-string{color:#b3261e}.rn .CodeMirror .cm-comment{color:#6b7280}.rn .CodeMirror .cm-def{color:#1d4fb0}.rn .CodeMirror .cm-builtin,.rn .CodeMirror .cm-type,.rn .CodeMirror .cm-variable-3{color:#0b6e99}.rn .CodeMirror .cm-variable,.rn .CodeMirror .cm-variable-2,.rn .CodeMirror .cm-operator,.rn .CodeMirror .cm-meta,.rn .CodeMirror .cm-atom{color:inherit}' +
       '@supports (color:light-dark(#000,#fff)){.rn .CodeMirror .cm-keyword{color:light-dark(#7b2fbf,#c9a2ff)}.rn .CodeMirror .cm-number{color:light-dark(#0a6b55,#7ddfc3)}.rn .CodeMirror .cm-string{color:light-dark(#b3261e,#ffa198)}.rn .CodeMirror .cm-comment{color:light-dark(#6b7280,#8b96a8)}.rn .CodeMirror .cm-def{color:light-dark(#1d4fb0,#9dbcff)}.rn .CodeMirror .cm-builtin,.rn .CodeMirror .cm-type,.rn .CodeMirror .cm-variable-3{color:light-dark(#0b6e99,#7fd3f7)}}' +
@@ -153,8 +156,22 @@
       : '이 브라우저 안에서 실행됩니다.' + (lang === 'python' ? ' 처음 실행은 준비에 10초쯤 걸립니다.' : '')));
     box.appendChild(bar); box.appendChild(ta); box.appendChild(out); host.appendChild(box);
     loadEditor().then(function () {
-      cm = window.CodeMirror.fromTextArea(ta, { mode: MODES[lang], lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false, viewportMargin: Infinity,
-        extraKeys: { Tab: function (c) { if (c.somethingSelected()) c.indentSelection('add'); else c.replaceSelection('    ', 'end'); }, 'Ctrl-Enter': exec, 'Cmd-Enter': exec } });
+      var CMx = window.CodeMirror;
+      // 줄 앞 공백에서 지우면 들여쓰기 한 단(4칸)씩 지운다
+      var back = function (c) {
+        if (c.somethingSelected()) return CMx.Pass;
+        var p = c.getCursor(), before = c.getLine(p.line).slice(0, p.ch);
+        if (!before || /\S/.test(before)) return CMx.Pass;
+        var n = before.length % 4 || 4;
+        c.replaceRange('', { line: p.line, ch: p.ch - Math.min(n, before.length) }, p);
+      };
+      cm = CMx.fromTextArea(ta, { mode: MODES[lang], lineNumbers: true, indentUnit: 4, tabSize: 4, indentWithTabs: false, viewportMargin: Infinity,
+        keyMap: CMx.keyMap.sublime ? 'sublime' : 'default', autoCloseBrackets: true, matchBrackets: true,
+        extraKeys: { Tab: function (c) { if (c.somethingSelected()) c.indentSelection('add'); else c.replaceSelection('    ', 'end'); },
+          'Shift-Tab': 'indentLess', Backspace: back, 'Ctrl-Enter': exec, 'Cmd-Enter': exec,
+          'Ctrl-/': 'toggleComment', 'Cmd-/': 'toggleComment',
+          'Alt-Up': 'swapLineUp', 'Alt-Down': 'swapLineDown', 'Shift-Alt-Down': 'duplicateLine', 'Shift-Alt-Up': 'duplicateLine',
+          'Shift-Ctrl-K': 'deleteLine', 'Shift-Cmd-K': 'deleteLine' } });
     }).catch(function () { /* 편집기를 못 불러오면 기본 입력 칸을 그대로 쓴다 */ });
     var get = function () { return cm ? cm.getValue() : ta.value; };
     var set = function (v) { if (cm) cm.setValue(v); else ta.value = v; };
