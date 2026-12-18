@@ -80,11 +80,26 @@ h2{font-size:22px;line-height:1.3;margin:0 0 4px;font-weight:800}
 .sched li.next{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .sched li.next em{font-style:normal;color:var(--acc);font-weight:800;margin-left:6px}
 .note{color:var(--mute);font-size:14px;margin:12px 0 0}
+.hall{margin-top:40px}
+.hlead{color:var(--mute);margin:0;font-size:15px}
+.hempty{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:16px 18px}
+.hempty p{margin:0;color:var(--mute);font-size:15px;max-width:44em}
+.hempty p b{color:var(--ink);font-size:16px}
+.hall h3{margin:18px 0 0;font-size:14px;color:var(--mute);font-weight:700}
+.hall ol{list-style:none;margin:6px 0 0;padding:0;border-bottom:1px solid var(--line)}
+.hall li{display:grid;grid-template-columns:minmax(120px,1.1fr) 84px 3fr;gap:4px 16px;align-items:baseline;padding:11px 2px;border-top:1px solid var(--line)}
+.hall li b{font-size:16px}
+.hall li span{font-size:13.5px;font-weight:700;color:var(--mute)}
+.hall li span.f{color:var(--acc)}
+.hall li q{color:var(--mute);font-size:15px;quotes:none}
+.hcta{margin:14px 0 0}
+.hcta button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.hcta button:hover{border-color:var(--acc);color:var(--acc)}
 /* 첫 진입 애니메이션: 아래에서 떠오르며 차례로 나타난다 */
 .in{opacity:0;transform:translateY(18px);animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0)*90ms)}
 @keyframes rise{to{opacity:1;transform:none}}
 .win.in{transform:translateY(26px) scale(.97)}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:26px;padding-block:30px 76px}.tracks{grid-template-columns:1fr}.sched ol{grid-template-columns:1fr 1fr}.win pre{min-height:0}}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr;gap:26px;padding-block:30px 76px}.tracks{grid-template-columns:1fr}.sched ol{grid-template-columns:1fr 1fr}.hall li{grid-template-columns:1fr auto}.hall li q{grid-column:1/-1}.win pre{min-height:0}}
 @media (max-width:420px){.sched ol{grid-template-columns:1fr}.win{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;transform:none}.meter i,.win .out b,.cta a,.steps a{transition:none}.win .cur{animation:none}}
 </style>
@@ -134,16 +149,17 @@ h2{font-size:22px;line-height:1.3;margin:0 0 4px;font-weight:800}
 <div class="rec" id="rec-s" data-key="jpc-silgi-v1" data-n="253">아직 푼 문제가 없습니다.</div>
 </section>
 </div>
-<section class="hall" data-hall hidden aria-labelledby="h-h">
-<div class="hh">
-<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h18v11a9 9 0 0 1-18 0z"/><path d="M15 10H8v3a7 7 0 0 0 7 7M33 10h7v3a7 7 0 0 1-7 7"/><path d="M24 27v7M16 41h16M19 41c0-4 2-7 5-7s5 3 5 7"/></svg>
+<section class="hall in" style="--i:7" data-hall aria-labelledby="h-h">
 <h2 id="h-h">명예의 전당</h2>
-<p>여기서 준비해 합격한 분들입니다 <b data-hall-n></b></p>
+<p class="hlead">여기서 준비해 합격한 분들의 이름을 적어 둡니다.</p>
+<div class="hempty" data-hall-empty>
+<p><b>아직 첫 줄이 비어 있습니다.</b></p>
+<p>이 사이트는 2027년 1회 시험을 앞두고 열었습니다. 필기 합격 발표는 3월 10일, 최종 발표는 6월입니다. 합격하면 알려 주세요. 닉네임과 한마디를 이 자리에 올려 두겠습니다.</p>
 </div>
-<ul></ul>
-<p class="hcta"><button type="button" data-k="hall">나도 합격했어요</button></p>
+<div data-hall-list></div>
+<p class="hcta" data-hall-cta hidden><button type="button" data-k="hall">합격 소식 알리기</button></p>
 </section>
-<section class="sched in" style="--i:7" aria-labelledby="h-d">
+<section class="sched in" style="--i:8" aria-labelledby="h-d">
 <h2 id="h-d">2027년 1회 시험 일정</h2>
 <ol id="sched"></ol>
 <p class="note">일정은 바뀔 수 있으니 접수 전에 큐넷(q-net.or.kr)에서 다시 확인하세요.</p>

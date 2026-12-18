@@ -19,30 +19,6 @@ var css='.fbar{max-width:1000px;margin:0 auto;padding:18px 18px 40px;display:fle
 +'dialog.fb .act button[type=submit]{background:var(--acc,#2459c4);border-color:var(--acc,#2459c4);color:#fff}'
 +'dialog.fb .act button:disabled{opacity:.6;cursor:default}'
 +'dialog.fb :focus-visible{outline:3px solid var(--acc,#2459c4);outline-offset:2px}'
-+'.hall{margin-top:44px;padding:34px 24px 28px;border-radius:20px;color:#f4ead0;background:radial-gradient(120% 90% at 50% 0%,#24376b 0%,#111b38 55%,#0b1226 100%);border:1px solid #3b4a78;box-shadow:0 18px 44px rgba(10,18,40,.28);position:relative;overflow:hidden}'
-+'.hall::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,transparent,#e9c46a 20%,#fff1bf 50%,#e9c46a 80%,transparent)}'
-+'.hall .hh{text-align:center;color:#e9c46a}'
-+'.hall .hh svg{display:block;margin:0 auto 6px}'
-+'.hall h2{font-size:26px;letter-spacing:.14em;margin:0;color:#fff1bf;font-weight:800}'
-+'.hall .hh p{margin:6px 0 0;color:#b9c3df;font-size:15px}'
-+'.hall .hh p b{color:#e9c46a;margin-left:4px;font-variant-numeric:tabular-nums}'
-+'.hall ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}'
-+'.hall li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(233,196,106,.35);opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--n,0)*70ms)}'
-+'.hall.on li{opacity:1;transform:none}'
-+'.hall li .md{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#3a2a00;background:linear-gradient(145deg,#fff1bf,#e9c46a 55%,#b88a1e);box-shadow:0 0 0 3px rgba(233,196,106,.2)}'
-+'.hall li.w .md{color:#1c2740;background:linear-gradient(145deg,#f4f7ff,#c3cde6 55%,#8f9cc0);box-shadow:0 0 0 3px rgba(195,205,230,.18)}'
-+'.hall li div{min-width:0}'
-+'.hall li b{display:block;font-size:17px;color:#fff;line-height:1.35;overflow-wrap:anywhere}'
-+'.hall li span{display:inline-block;margin-top:3px;font-size:12.5px;font-weight:700;color:#e9c46a}'
-+'.hall li.w span{color:#c3cde6}'
-+'.hall li q{display:block;margin-top:6px;color:#cfd6ea;font-size:14.5px;line-height:1.5;quotes:"\\201C" "\\201D"}'
-+'.hall li q::before{content:open-quote}.hall li q::after{content:close-quote}'
-+'.hall .hcta{text-align:center;margin:22px 0 0}'
-+'.hall .hcta button{min-height:44px;padding:9px 20px;border-radius:999px;border:1px solid #e9c46a;background:transparent;color:#fff1bf;font:inherit;font-weight:700;cursor:pointer}'
-+'.hall .hcta button:hover{background:#e9c46a;color:#1a1400}'
-+'.hall :focus-visible{outline:3px solid #fff1bf;outline-offset:2px}'
-+'@media (max-width:520px){.hall{padding:28px 14px 22px;border-radius:16px}.hall h2{font-size:22px}}'
-+'@media (prefers-reduced-motion:reduce){.hall li{opacity:1;transform:none;transition:none}}'
 +'@media print{.fbar{display:none}}';
 var s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
 
@@ -86,16 +62,15 @@ bar.innerHTML='<button type="button" data-k="report">틀린 곳 알리기</butto
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('button[data-k]');if(t&&FORMS[t.getAttribute('data-k')])open(t.getAttribute('data-k'))});
 document.body.appendChild(bar);
 
-// 첫 화면: 승인된 합격 소식이 있으면 명예의 전당을 보여 준다
+// 첫 화면 명예의 전당: 알리기 단추를 켜고, 승인된 합격 소식이 있으면 회차별로 적는다
 var box=document.querySelector('[data-hall]');
-if(box)fetch(base+'hall').then(function(r){return r.ok?r.json():null}).then(function(j){
- if(!j||!j.list||!j.list.length)return;var ul=box.querySelector('ul');
- var MD='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>';
- j.list.forEach(function(x,i){var li=document.createElement('li'),m=document.createElement('i'),d=document.createElement('div'),b=document.createElement('b'),sp=document.createElement('span');
-  if(x.exam.indexOf('최종')<0)li.className='w';li.style.setProperty('--n',Math.min(i,12));
-  m.className='md';m.innerHTML=MD;b.textContent=x.name;sp.textContent=x.exam;d.appendChild(b);d.appendChild(sp);
-  if(x.msg){var q=document.createElement('q');q.textContent=x.msg;d.appendChild(q)}li.appendChild(m);li.appendChild(d);ul.appendChild(li)});
- var n=box.querySelector('[data-hall-n]');if(n)n.textContent=j.list.length+'명';
- if('IntersectionObserver' in window){var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){box.classList.add('on');io.disconnect()}},{threshold:.15});io.observe(box)}else box.classList.add('on');
- box.hidden=false}).catch(function(){});
+if(box){var cta=box.querySelector('[data-hall-cta]');if(cta)cta.hidden=false;
+fetch(base+'hall').then(function(r){return r.ok?r.json():null}).then(function(j){
+ if(!j||!j.list||!j.list.length)return;var out=box.querySelector('[data-hall-list]'),ols={};
+ j.list.forEach(function(x){var m=/^(.*) (필기 합격|최종 합격)$/.exec(x.exam)||[0,'',x.exam],r=m[1]||'기타';
+  if(!ols[r]){var h=document.createElement('h3');h.textContent=r;out.appendChild(h);ols[r]=document.createElement('ol');out.appendChild(ols[r])}
+  var li=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');
+  b.textContent=x.name;sp.textContent=m[2];if(m[2]==='최종 합격')sp.className='f';li.appendChild(b);li.appendChild(sp);
+  if(x.msg){var q=document.createElement('q');q.textContent=x.msg;li.appendChild(q)}ols[r].appendChild(li)});
+ box.querySelector('[data-hall-empty]').hidden=true}).catch(function(){})}
 })();
