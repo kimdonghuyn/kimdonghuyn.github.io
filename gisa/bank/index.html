@@ -725,6 +725,7 @@ const startSExam=()=>{
 function record(sts,id,ok){const r=sts[id]||{c:0,w:0};ok?r.c++:r.w++;r.last=ok;sts[id]=r;save()}
 
 function renderQuiz(){
+ document.body.dataset.q=st.queue[st.idx]||'';
  const exam=st.kind==='exam',id=st.queue[st.idx],s=isS(),x=s?sById[id]:byId[id];
  $('qTag').textContent=s?'실기 · '+x.cat:x.s+'과목 '+SUB[x.s];
  $('qPos').textContent=(st.idx+1)+' / '+st.queue.length;
@@ -840,7 +841,7 @@ function renderResult(){
 }
 
 function show(v){
- st.view=v;
+ st.view=v;document.body.dataset.view=v;
  ['home','quiz','result'].forEach(k=>$(k).hidden=k!==v);
  $('homeBtn').hidden=v==='home';
  clearInterval(tm);
