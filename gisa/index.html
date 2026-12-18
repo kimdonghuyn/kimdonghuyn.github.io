@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#111;--mute:#5d5a58;--line:#e6e2df;--card:#f6f4f2;--acc:#ff4a1c;--ok:#0f7a43;--bad:#c8231b}
-@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#111,#f3ece8);--mute:light-dark(#5d5a58,#b3a69f);--line:light-dark(#e6e2df,#3a2c26);--card:light-dark(#f6f4f2,#1d1512);--acc:#ff4a1c;--ok:light-dark(#0f7a43,#4fd08a);--bad:light-dark(#c8231b,#ff6b60)}}
+:root{--bg:#fff;--ink:#111;--mute:#555d6b;--line:#e1e5ec;--card:#f3f5f9;--acc:#2459c4;--ok:#0f7a43;--bad:#c8231b}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#0f131a);--ink:light-dark(#111,#eef1f6);--mute:light-dark(#555d6b,#a9b2c1);--line:light-dark(#e1e5ec,#2c3545);--card:light-dark(#f3f5f9,#181e29);--acc:#2459c4;--ok:light-dark(#0f7a43,#4fd08a);--bad:light-dark(#c8231b,#ff6b60)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
@@ -132,6 +132,9 @@ header.top button{background:rgba(0,0,0,.18);border:0;border-radius:8px;padding:
 .expl{margin-top:16px;border-radius:12px;padding:14px 16px;background:var(--card);font-size:15.5px}
 .expl b{display:block;font-size:17px;margin-bottom:4px}
 .expl.ok b{color:var(--ok)}.expl.no b{color:var(--bad)}
+.nl{display:block;width:fit-content;margin-top:10px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.nl small{font-weight:400;color:var(--mute)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .expl .model{font-family:ui-monospace,Consolas,monospace;background:var(--bg);border-radius:8px;padding:8px 10px;margin:6px 0;white-space:pre-wrap}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
 .nav button{border:2px solid var(--line);background:none;border-radius:10px;padding:10px 18px;min-height:48px;font-weight:700}
@@ -526,6 +529,10 @@ const byId=Object.fromEntries(Q.map(x=>[x.id,x]));
 const sById=Object.fromEntries(S.map(x=>[x.id,x]));
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 문제마다 관련 있는 학습 노트의 절: NA 는 [주소, 이름], NM 은 문제 id → NA 의 순번
+const NA=[["요구사항과-개발-방법론","요구사항과 개발 방법론"],["분석-모델과-uml","분석 모델과 UML"],["ui-설계","UI 설계"],["객체지향과-모듈-설계","객체지향과 모듈 설계"],["디자인-패턴-gof-23가지","디자인 패턴 (GoF 23가지)"],["인터페이스-설계구현","인터페이스 설계·구현"],["테스트","테스트"],["패키징형상관리","패키징·형상관리"],["데이터베이스-설계-단계와-스키마","데이터베이스 설계 단계와 스키마"],["관계-데이터-모델","관계 데이터 모델"],["관계대수와-관계해석","관계대수와 관계해석"],["정규화와-이상-현상","정규화와 이상 현상"],["sql","SQL"],["트랜잭션과-회복","트랜잭션과 회복"],["물리-설계분산-db데이터-전환","물리 설계·분산 DB·데이터 전환"],["3과목-프로그래밍-언어-활용","3과목 프로그래밍 언어 활용"],["언어-기본-문법","언어 기본 문법"],["자료구조","자료구조"],["운영체제","운영체제"],["네트워크","네트워크"],["시큐어-코딩-소프트웨어-개발-보안","시큐어 코딩 (소프트웨어 개발 보안)"],["암호화와-인증","암호화와 인증"],["공격-기법","공격 기법"],["보안-솔루션","보안 솔루션"],["it-프로젝트-관리와-신기술-용어","IT 프로젝트 관리와 신기술 용어"],["1과목-보충","출제기준 보충 개념 · 1과목 보충"],["2과목-보충","출제기준 보충 개념 · 2과목 보충"],["3과목-보충","출제기준 보충 개념 · 3과목 보충"],["4과목-보충","출제기준 보충 개념 · 4과목 보충"],["c-언어-단골-함정","C 언어 단골 함정"],["java-단골-함정","Java 단골 함정"],["python-단골-함정","Python 단골 함정"],["sql-작성-템플릿","SQL 작성 템플릿"],["c-포인터-심화","C: 포인터 심화"],["java-개념-묶음형","Java: 개념 묶음형"],["python-복사와-순회","Python: 복사와 순회"],["sql-결과-추적의-함정","SQL: 결과 추적의 함정"],["네트워크-서브넷-계산-순서","네트워크: 서브넷 계산 순서"],["정규형-판정-순서","정규형 판정 순서"],["이론-추가-키워드","이론 추가 키워드"],["1과목","문제은행 보기 용어 정리 · 1과목"],["2과목","문제은행 보기 용어 정리 · 2과목"],["3과목","문제은행 보기 용어 정리 · 3과목"],["4과목","문제은행 보기 용어 정리 · 4과목"]];
+const NM={"q1":3,"q2":3,"q3":1,"q4":4,"q5":4,"q6":4,"q7":0,"q8":6,"q9":25,"q10":6,"q11":6,"q12":7,"q13":25,"q14":25,"q15":1,"q16":0,"q17":0,"q18":7,"q19":1,"q20":6,"q21":5,"q22":5,"q23":3,"q24":0,"q25":2,"q26":3,"q27":25,"q28":12,"q29":8,"q30":9,"q31":11,"q32":11,"q33":9,"q34":10,"q35":12,"q36":12,"q37":13,"q38":13,"q39":12,"q40":13,"q41":11,"q42":8,"q43":9,"q44":12,"q45":10,"q46":14,"q47":12,"q48":12,"q49":12,"q50":13,"q51":14,"q52":26,"q53":11,"q54":8,"q55":42,"q56":15,"q57":16,"q58":19,"q59":27,"q60":16,"q61":27,"q62":27,"q63":17,"q64":17,"q65":17,"q66":17,"q67":17,"q68":18,"q69":18,"q70":18,"q71":18,"q72":18,"q73":18,"q74":18,"q75":19,"q76":19,"q77":19,"q78":19,"q79":19,"q80":19,"q81":18,"q82":27,"q83":16,"q84":21,"q85":21,"q86":22,"q87":22,"q88":22,"q89":22,"q90":20,"q91":20,"q92":21,"q93":21,"q94":21,"q95":21,"q96":21,"q97":23,"q98":23,"q99":23,"q100":24,"q101":24,"q102":24,"q103":24,"q104":24,"q105":24,"q106":22,"q107":22,"q108":24,"q109":24,"q110":20,"q111":22,"q112":24,"q113":20,"q114":21,"q115":0,"q116":0,"q117":6,"q118":6,"q119":4,"q120":4,"q121":25,"q122":5,"q123":3,"q124":2,"q125":1,"q126":40,"q127":0,"q128":25,"q129":0,"q130":0,"q131":12,"q132":10,"q133":9,"q134":9,"q135":11,"q136":11,"q137":13,"q138":41,"q139":8,"q140":8,"q141":9,"q142":14,"q143":14,"q144":13,"q145":12,"q146":12,"q147":27,"q148":27,"q149":27,"q150":27,"q151":18,"q152":18,"q153":42,"q154":18,"q155":18,"q156":27,"q157":19,"q158":19,"q159":19,"q160":19,"q161":17,"q162":17,"q163":17,"q164":21,"q165":43,"q166":28,"q167":22,"q168":22,"q169":23,"q170":23,"q171":21,"q172":21,"q173":22,"q174":24,"q175":24,"q176":24,"q177":24,"q178":20,"q179":22,"q180":21,"q181":20,"q182":25,"q183":25,"q184":25,"q185":25,"q186":25,"q187":25,"q188":25,"q189":25,"q190":25,"q191":25,"q192":25,"q193":25,"q194":26,"q195":26,"q196":26,"q197":26,"q198":26,"q199":26,"q200":26,"q201":26,"q202":26,"q203":26,"q204":27,"q205":27,"q206":27,"q207":27,"q208":27,"q209":27,"q210":27,"q211":27,"q212":27,"q213":27,"q214":19,"q215":28,"q216":28,"q217":28,"q218":28,"q219":28,"q220":28,"q221":28,"q222":28,"q223":28,"q224":28,"q225":28,"q226":28,"q227":0,"q228":0,"q229":0,"q230":0,"q231":1,"q232":1,"q233":1,"q234":2,"q235":3,"q236":25,"q237":3,"q238":3,"q239":4,"q240":4,"q241":4,"q242":5,"q243":5,"q244":5,"q245":6,"q246":6,"q247":25,"q248":7,"q249":7,"q250":25,"q251":25,"q252":25,"q253":25,"q254":25,"q255":25,"q256":25,"q257":25,"q258":25,"q259":13,"q260":14,"q261":41,"q262":26,"q263":26,"q264":26,"q265":26,"q266":26,"q267":26,"q268":26,"q269":26,"q270":26,"q271":26,"q272":16,"q273":16,"q274":27,"q275":16,"q276":16,"q277":17,"q278":17,"q279":17,"q280":17,"q281":18,"q282":27,"q283":18,"q284":18,"q285":18,"q286":27,"q287":18,"q288":19,"q289":19,"q290":27,"q291":27,"q292":27,"q293":27,"q294":27,"q295":27,"q296":27,"q297":27,"q298":27,"q299":27,"q300":28,"q301":21,"q302":22,"q303":24,"q304":24,"q305":28,"q306":28,"q307":24,"q308":28,"q309":28,"q310":28,"q311":28,"q312":28,"q313":28,"q314":28,"q315":28,"q316":28,"q317":28,"q318":28,"q319":28,"q320":28,"q321":28,"q322":28,"q323":28,"q324":28,"s1":29,"s2":29,"s3":29,"s4":29,"s5":29,"s6":29,"s7":29,"s8":29,"s9":29,"s10":33,"s11":29,"s12":29,"s13":29,"s14":29,"s15":30,"s16":30,"s17":30,"s18":30,"s19":34,"s20":30,"s21":30,"s22":30,"s23":30,"s24":30,"s25":31,"s26":31,"s27":31,"s28":31,"s29":31,"s30":31,"s31":31,"s32":31,"s33":31,"s34":31,"s35":12,"s36":32,"s37":32,"s38":12,"s39":32,"s40":12,"s41":12,"s42":32,"s43":32,"s44":32,"s45":12,"s46":12,"s47":12,"s48":12,"s49":12,"s50":12,"s51":12,"s52":12,"s53":12,"s54":32,"s55":12,"s56":12,"s57":12,"s58":12,"s59":32,"s60":12,"s61":12,"s62":12,"s63":32,"s64":20,"s65":3,"s66":4,"s67":19,"s68":11,"s69":13,"s70":6,"s71":6,"s72":25,"s73":1,"s74":19,"s75":24,"s76":22,"s77":21,"s78":9,"s79":18,"s80":18,"s81":0,"s82":26,"s83":21,"s84":25,"s85":4,"s86":12,"s87":13,"s88":24,"s89":19,"s90":18,"s91":28,"s92":7,"s93":22,"s94":20,"s95":9,"s96":16,"s97":11,"s98":12,"s99":32,"s100":32,"s101":32,"s102":12,"s103":32,"s104":25,"s105":25,"s106":25,"s107":25,"s108":25,"s109":26,"s110":26,"s111":26,"s112":26,"s113":27,"s114":27,"s115":27,"s116":28,"s117":28,"s118":28,"s119":28,"s120":28,"s121":28,"s122":28,"s123":28,"s124":33,"s125":33,"s126":33,"s127":33,"s128":34,"s129":34,"s130":35,"s131":35,"s132":35,"s133":35,"s134":35,"s135":12,"s136":36,"s137":36,"s138":12,"s139":37,"s140":37,"s141":37,"s142":19,"s143":37,"s144":38,"s145":39,"s146":39,"s147":39,"s148":39,"s149":39,"s150":6,"s151":4,"s152":4,"s153":19};
+const noteLink=id=>{const a=NA[NM[id]];return a?`<a class="nl" href="note/#${encodeURIComponent(a[0])}" target="_blank" rel="noopener">학습 노트에서 보기: ${esc(a[1])} <small>(새 창)</small></a>`:''};
 const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){return {}}};
 const KP='jpc-bank-v1',KS='jpc-silgi-v1';
 let stats=load(KP),sstats=load(KS);
@@ -621,7 +628,7 @@ function renderP(x,exam){
  $('opts').innerHTML=pm.map((i,k)=>{let cls='opt';
   if(revealed){if(i===x.a)cls+=' ok';else if(i===pick)cls+=' no'}else if(pick===i)cls+=' sel';
   return `<button class="${cls}" data-i="${i}" ${revealed?'disabled':''}><span class="n">${k+1}</span><span>${esc(x.o[i])}</span></button>`}).join('');
- $('expl').innerHTML=revealed?`<div class="expl ${pick===x.a?'ok':'no'}"><b>${pick===x.a?'정답입니다':'오답입니다 · 정답 '+(pm.indexOf(x.a)+1)+'번'}</b>${esc(x.e)}</div>`:'';
+ $('expl').innerHTML=revealed?`<div class="expl ${pick===x.a?'ok':'no'}"><b>${pick===x.a?'정답입니다':'오답입니다 · 정답 '+(pm.indexOf(x.a)+1)+'번'}</b>${esc(x.e)}${noteLink(id)}</div>`:'';
 }
 function renderS(x,exam){
  const a=st.ans[x.id]||{v:''},ta=$('sIn');
@@ -637,8 +644,8 @@ function renderS(x,exam){
  if(done){
   const model=`<div class="model">${esc(x.a[0])}</div>`;
   const alts=x.a.length>1&&x.t==='term'?`<span>인정 답안: ${x.a.map(esc).join(', ')}</span>`:'';
-  if(x.self&&a.ok===null)ex=`<div class="expl"><b>모범 답안과 비교해 보세요</b>${model}${esc(x.e)}</div>`;
-  else ex=`<div class="expl ${a.ok?'ok':'no'}"><b>${a.ok?'정답입니다':'오답입니다'}</b>${a.ok?'':'정답'}${model}${alts}<p style="margin:6px 0 0">${esc(x.e)}</p></div>`;
+  if(x.self&&a.ok===null)ex=`<div class="expl"><b>모범 답안과 비교해 보세요</b>${model}${esc(x.e)}${noteLink(x.id)}</div>`;
+  else ex=`<div class="expl ${a.ok?'ok':'no'}"><b>${a.ok?'정답입니다':'오답입니다'}</b>${a.ok?'':'정답'}${model}${alts}<p style="margin:6px 0 0">${esc(x.e)}</p>${noteLink(x.id)}</div>`;
  }
  $('expl').innerHTML=ex;
  if(!done&&!ta.disabled&&st.view==='quiz')setTimeout(()=>{try{ta.focus({preventScroll:true})}catch(e){}},0);
@@ -710,8 +717,8 @@ function renderResult(){
  $('toWrongBtn').hidden=!(s?wrongS():wrongP()).length;
  $('rList').innerHTML=wrong.map(x=>{
   const head=`<h4>[${s?x.cat:x.s+'과목'}] ${esc(x.q)}</h4>${x.c?`<div class="code">${esc(x.c)}</div>`:''}`;
-  if(s){const v=(st.ans[x.id]||{}).v;return `<div class="ritem">${head}<p class="mine">내 답: ${v&&norm(v)?esc(v):'미응답'}</p><p class="ans">정답: ${esc(x.a[0])}</p><p class="why">${esc(x.e)}</p></div>`}
-  const m=st.ans[x.id];return `<div class="ritem">${head}<p class="mine">내 답: ${m===undefined?'미응답':esc(x.o[m])}</p><p class="ans">정답: ${esc(x.o[x.a])}</p><p class="why">${esc(x.e)}</p></div>`}).join('');
+  if(s){const v=(st.ans[x.id]||{}).v;return `<div class="ritem">${head}<p class="mine">내 답: ${v&&norm(v)?esc(v):'미응답'}</p><p class="ans">정답: ${esc(x.a[0])}</p><p class="why">${esc(x.e)}</p>${noteLink(x.id)}</div>`}
+  const m=st.ans[x.id];return `<div class="ritem">${head}<p class="mine">내 답: ${m===undefined?'미응답':esc(x.o[m])}</p><p class="ans">정답: ${esc(x.o[x.a])}</p><p class="why">${esc(x.e)}</p>${noteLink(x.id)}</div>`}).join('');
 }
 
 function show(v){
@@ -778,6 +785,9 @@ const h=window.claude?.hot;
 h?.snapshot(()=>({st}));
 const boot=d=>{const o=d&&d.st;if(o&&Array.isArray(o.queue)&&o.queue.every(id=>(o.qt==='s'?sById:byId)[id]))Object.assign(st,o);show(st.view==='quiz'&&!st.queue.length?'home':st.view)};
 h?.ready?h.ready(boot):boot(h?.data??{});
+const qp=new URLSearchParams(location.search),qs_=+qp.get('s');
+if(qs_>=1&&qs_<=4){st.track='p';st.subs=[qs_];history.replaceState(null,'',location.pathname);startPractice()}
+else if(qp.get('t')==='s'){st.track='s';history.replaceState(null,'',location.pathname);show('home')}
 }
 </script>
 </body>
