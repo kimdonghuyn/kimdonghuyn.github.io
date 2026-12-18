@@ -7,6 +7,9 @@
     - title: 팀 펫
       summary: 작업표시줄 위의 작은 동물들로 대화하는 팀 메신저입니다.
       url: /team-pet/
+    - title: 정보처리기사 문제은행
+      summary: 필기(2027 개정 4과목)와 실기를 브라우저에서 연습합니다. 과목별 풀이와 80문항 모의고사, 오답 노트가 있고 개념 정리 노트(PDF)를 함께 볼 수 있습니다.
+      url: /gisa/
 - group: Claude Code 플러그인
   lead: 명령 두 줄로 설치합니다
   items:
