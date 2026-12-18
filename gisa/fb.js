@@ -1,4 +1,4 @@
-// 틀린 곳 알리기 · 합격 소식 알리기 · 명예의 전당. visit.js 가 받는 곳이 있을 때만 불러온다.
+// 오류 알리기(내용·페이지) · 합격 소식 알리기 · 명예의 전당. visit.js 가 받는 곳이 있을 때만 불러온다.
 (function(){
 var base=new URL('api/',document.currentScript.src).href;
 var css='.fbar{max-width:1000px;margin:0 auto;padding:18px 18px 40px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;font:14.5px/1.5 "Noto Sans KR",system-ui,sans-serif;border-top:1px solid var(--line,#e1e5ec)}'
@@ -11,6 +11,8 @@ var css='.fbar{max-width:1000px;margin:0 auto;padding:18px 18px 40px;display:fle
 +'dialog.fb label{display:block;font-weight:700;font-size:14.5px;margin:10px 0 4px}'
 +'dialog.fb input,dialog.fb select,dialog.fb textarea{width:100%;box-sizing:border-box;min-height:44px;padding:9px 11px;border:1px solid var(--line,#e1e5ec);border-radius:8px;background:var(--bg,#fff);color:var(--ink,#111);font:inherit}'
 +'dialog.fb textarea{min-height:120px;resize:vertical}'
++'dialog.fb fieldset.kd{border:0;padding:0;margin:0 0 8px}dialog.fb fieldset.kd legend{font-weight:700;font-size:14.5px;padding:0;margin:0 0 4px}'
++'dialog.fb fieldset.kd label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:500;font-size:15.5px;margin:0;min-height:40px}dialog.fb fieldset.kd input{width:auto;min-height:0;margin:0}dialog.fb fieldset.kd small{color:var(--mute,#555d6b);font-size:13.5px}'
 +'dialog.fb .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}'
 +'dialog.fb .msg{min-height:1.6em;margin:10px 0 0;font-weight:700;color:var(--bad,#c8231b)}'
 +'dialog.fb .msg.ok{color:var(--ok,#0f7a43)}'
@@ -33,9 +35,17 @@ function curQ(){var d=document.body.dataset;return pickQ||(d.view==='quiz'&&d.q?
 function page(){return location.pathname+location.hash.slice(0,60)}
 
 var FORMS={
-report:{title:'틀린 곳 알리기',lead:'문제, 정답, 해설, 노트에서 틀리거나 이상한 곳을 알려 주세요. 확인하고 고치겠습니다.',send:'보내기',done:'고맙습니다. 확인하고 고치겠습니다.',
- html:function(){var q=curQ();return (q?'<p>지금 보는 문제('+q+')가 함께 전달됩니다.</p>':'')+'<label for="fb-body">어디가 어떻게 틀렸나요?</label><textarea id="fb-body" name="body" maxlength="1000" required></textarea>'},
- data:function(f){return {body:f.body.value,qid:curQ(),page:page()}}},
+report:{title:'오류 알리기',lead:'틀린 내용이나 페이지가 이상한 곳을 알려 주세요. 확인하고 고치겠습니다.',send:'보내기',done:'고맙습니다. 확인하고 고치겠습니다.',
+ html:function(){var q=curQ();return '<fieldset class="kd"><legend>무엇이 문제인가요?</legend>'
+ +'<label><input type="radio" name="kind" value="내용" checked> 내용이 틀림 <small>문제, 정답, 해설, 노트</small></label>'
+ +'<label><input type="radio" name="kind" value="페이지"'+(q?'':'')+'> 페이지가 이상함 <small>안 열림, 화면 깨짐, 실행 안 됨</small></label></fieldset>'
+ +'<p class="kn" data-kn="내용"'+(q?'':' hidden')+'>'+(q?'지금 보는 문제('+q+')가 함께 전달됩니다.':'')+'</p>'
+ +'<p class="kn" data-kn="페이지" hidden>브라우저 종류와 화면 크기가 함께 전달됩니다.</p>'
+ +'<label for="fb-body">어디가 어떻게 이상한가요?</label><textarea id="fb-body" name="body" maxlength="1000" required></textarea>'},
+ init:function(f){function sync(){var k=f.kind.value;[].forEach.call(f.querySelectorAll('.kn'),function(p){p.hidden=p.getAttribute('data-kn')!==k||!p.textContent})}
+  [].forEach.call(f.querySelectorAll('[name=kind]'),function(r){r.addEventListener('change',sync)});sync()},
+ data:function(f){var k=f.kind.value;return {kind:k,body:f.body.value,qid:k==='내용'?curQ():'',page:page(),
+  ua:k==='페이지'?navigator.userAgent.replace(/Mozilla\/5\.0 /,'').slice(0,150)+' · 화면 '+innerWidth+'x'+innerHeight:''}}},
 hall:{title:'합격 소식 알리기',lead:'합격하셨다면 알려 주세요. 확인한 뒤 첫 화면 명예의 전당에 올립니다. 실명·수험번호 같은 개인정보는 적지 마세요.',send:'보내기',done:'축하합니다! 확인한 뒤 명예의 전당에 올리겠습니다.',
  html:function(){return '<label for="fb-name">닉네임</label><input id="fb-name" name="name" maxlength="20" required autocomplete="off">'
  +'<label for="fb-round">회차</label><input id="fb-round" name="round" maxlength="20" required placeholder="예: 2027년 1회" autocomplete="off">'
@@ -50,6 +60,7 @@ function open(kind){
  +'<div class="msg" role="status"></div><div class="act"><button type="button" value="x">닫기</button><button type="submit">'+F.send+'</button></div></form>';
  document.body.appendChild(d);
  var f=d.querySelector('form'),m=d.querySelector('.msg'),sub=d.querySelector('[type=submit]');
+ if(F.init)F.init(f);
  d.querySelector('[value=x]').onclick=function(){d.close()};
  d.addEventListener('close',function(){d.remove()});
  f.addEventListener('submit',function(e){e.preventDefault();
@@ -69,7 +80,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
 document.body.appendChild(bar);
 // 어느 화면에서든 보이는 제보 단추
 var pill=document.createElement('button');pill.type='button';pill.className='fpill';pill.setAttribute('data-k','report');
-pill.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>틀린 곳 알리기';
+pill.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-1.5 4L16 12H5"/></svg>오류 알리기';
 document.body.appendChild(pill);
 
 // 첫 화면 명예의 전당: 알리기 단추를 켜고, 승인된 합격 소식이 있으면 명패로 바꾼다. 4명부터는 옆으로 흐르고 8명부터는 두 줄
