@@ -480,7 +480,98 @@ ORDER BY 점수 DESC;</code></pre><ol><li><p>괄호 안을 먼저 계산합니�
 김철수</code></pre></p></div><div class="ex"><p><strong>예제 5 · LIKE와 IN</strong></p><pre><code>SELECT 이름 FROM 학생
 WHERE 이름 LIKE &#x27;%은&#x27; AND 학과 IN (&#x27;경영&#x27;, &#x27;전자&#x27;)
 ORDER BY 학번;</code></pre><ol><li><p><code>%</code>는 글자 몇 개든 대신합니다. <code>'%은'</code>은 은으로 끝나는 이름으로 최지은, 정다은입니다.</p></li><li><p><code>IN</code>은 목록 중 하나와 같으면 참입니다. 둘 다 경영이나 전자라서 그대로 남습니다.</p></li></ol><p class="exo"><strong>결과</strong> <pre><code>최지은
-정다은</code></pre></p></div><h3 id="단답형-대비">단답형 대비</h3>
+정다은</code></pre></p></div><h3 id="종합-예제-변수-표로-따라가기">종합 예제: 변수 표로 따라가기</h3><p>실제 시험은 함정 여러 개를 한 코드에 섞습니다. 종이에 아래처럼 표를 그리고, 한 줄 실행할 때마다 바뀐 값을 적어 내려가세요. 표를 가리고 직접 그려 본 뒤 견주면 됩니다.</p><div class="ex"><p><strong>종합 1 · C · static, 포인터 인자, continue</strong></p><pre><code>#include &lt;stdio.h&gt;
+int f(int *p, int n) {
+    static int call = 0;
+    int s = 0;
+    call++;
+    for (int i = 0; i &lt; n; i++) {
+        if (p[i] % 2 == 0) continue;
+        s += p[i] * call;
+    }
+    return s;
+}
+int main() {
+    int a[5] = {3, 4, 7, 8, 5};
+    int x = f(a, 3);
+    int y = f(a + 2, 3);
+    printf(&quot;%d %d&quot;, x, y);
+    return 0;
+}</code></pre><div class="tw"><table><thead><tr><th>호출</th><th>call</th><th>i</th><th>p[i]</th><th>처리</th><th>s</th></tr></thead><tbody><tr><td>f(a, 3)</td><td>1</td><td>0</td><td>3</td><td>홀수, 3 × 1 더함</td><td>3</td></tr><tr><td></td><td>1</td><td>1</td><td>4</td><td>짝수, continue</td><td>3</td></tr><tr><td></td><td>1</td><td>2</td><td>7</td><td>홀수, 7 × 1 더함</td><td>10</td></tr><tr><td>f(a + 2, 3)</td><td>2</td><td>0</td><td>7</td><td>홀수, 7 × 2 더함</td><td>14</td></tr><tr><td></td><td>2</td><td>1</td><td>8</td><td>짝수, continue</td><td>14</td></tr><tr><td></td><td>2</td><td>2</td><td>5</td><td>홀수, 5 × 2 더함</td><td>24</td></tr></tbody></table></div><ul><li><p><code>call</code>은 static이라 두 번째 호출에서 2가 됩니다. <code>s</code>는 일반 지역 변수라 호출마다 0에서 시작합니다.</p></li><li><p><code>a + 2</code>를 넘기면 함수 안의 <code>p[0]</code>은 <code>a[2]</code>입니다. 두 번째 호출은 7, 8, 5를 봅니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>10 24</code></p></div><div class="ex"><p><strong>종합 2 · C · 포인터 두 개로 문자열 뒤집기</strong></p><pre><code>#include &lt;stdio.h&gt;
+int main() {
+    char s[] = &quot;abcde&quot;;
+    char *p = s, *q = s + 4;
+    int n = 0;
+    while (p &lt; q) {
+        char t = *p;
+        *p++ = *q;
+        *q-- = t;
+        n++;
+    }
+    printf(&quot;%s %d %c&quot;, s, n, *p);
+    return 0;
+}</code></pre><div class="tw"><table><thead><tr><th>n</th><th>반복 전 p</th><th>반복 전 q</th><th>바꾼 글자</th><th>반복 뒤 s</th><th>반복 뒤 p, q</th></tr></thead><tbody><tr><td>1</td><td>s[0]</td><td>s[4]</td><td>a ↔ e</td><td>ebcda</td><td>s[1], s[3]</td></tr><tr><td>2</td><td>s[1]</td><td>s[3]</td><td>b ↔ d</td><td>edcba</td><td>s[2], s[2]</td></tr></tbody></table></div><ul><li><p><code>*p++ = *q</code>는 p가 가리키는 칸에 먼저 값을 넣고, 그 뒤 p를 한 칸 옮깁니다. <code>*q--</code>도 같은 순서입니다.</p></li><li><p>두 번 돈 뒤 p와 q가 모두 <code>s[2]</code>라 <code>p &lt; q</code>가 거짓이 되어 끝납니다. 가운데 글자 c는 건드리지 않습니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>edcba 2 c</code></p></div><div class="ex"><p><strong>종합 3 · Java · 생성자 순서, 오버라이딩, static</strong></p><pre><code>class A {
+    static int cnt = 0;
+    int v;
+    A(int v) { this.v = v; cnt++; init(); }
+    void init() { v += 1; }
+    int get() { return v; }
+}
+class B extends A {
+    B(int v) { super(v * 2); cnt += 10; }
+    void init() { v += 5; }
+    int get() { return v + cnt; }
+}
+public class Main {
+    public static void main(String[] args) {
+        A x = new A(1);
+        A y = new B(1);
+        System.out.print(x.get() + &quot; &quot; + y.get() + &quot; &quot; + A.cnt);
+    }
+}</code></pre><div class="tw"><table><thead><tr><th>실행한 것</th><th>x.v</th><th>y.v</th><th>cnt</th></tr></thead><tbody><tr><td>new A(1): v = 1, cnt++</td><td>1</td><td>-</td><td>1</td></tr><tr><td>A의 init(): v += 1</td><td>2</td><td>-</td><td>1</td></tr><tr><td>new B(1): super(2)로 v = 2, cnt++</td><td>2</td><td>2</td><td>2</td></tr><tr><td>B의 init(): v += 5</td><td>2</td><td>7</td><td>2</td></tr><tr><td>B 생성자의 나머지: cnt += 10</td><td>2</td><td>7</td><td>12</td></tr></tbody></table></div><ul><li><p>부모 생성자 안에서 부른 <code>init()</code>도 실제 객체를 따릅니다. y를 만들 때는 B의 init이 실행되어 5가 더해집니다.</p></li><li><p><code>cnt</code>는 static이라 x와 y가 함께 씁니다. 출력할 때는 이미 12입니다.</p></li><li><p><code>x.get()</code>은 A의 것이라 2, <code>y.get()</code>은 B의 것이라 7 + 12 = 19입니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>2 19 12</code></p></div><div class="ex"><p><strong>종합 4 · Java · 반복문 안의 try, catch, finally</strong></p><pre><code>public class Main {
+    static int div(int a, int b) { return a / b; }
+    public static void main(String[] args) {
+        int[] d = {4, 2, 0, 1};
+        int s = 0;
+        for (int i = 0; i &lt; d.length; i++) {
+            try {
+                s += div(8, d[i]);
+                s++;
+            } catch (ArithmeticException e) {
+                s -= 1;
+            } finally {
+                s *= 2;
+            }
+        }
+        System.out.print(s);
+    }
+}</code></pre><div class="tw"><table><thead><tr><th>i</th><th>d[i]</th><th>try 또는 catch</th><th>finally 전 s</th><th>finally 뒤 s</th></tr></thead><tbody><tr><td>0</td><td>4</td><td>8 / 4 = 2 더하고 1 증가</td><td>3</td><td>6</td></tr><tr><td>1</td><td>2</td><td>8 / 2 = 4 더하고 1 증가</td><td>11</td><td>22</td></tr><tr><td>2</td><td>0</td><td>0으로 나눠 예외, catch에서 1 뺌</td><td>21</td><td>42</td></tr><tr><td>3</td><td>1</td><td>8 / 1 = 8 더하고 1 증가</td><td>51</td><td>102</td></tr></tbody></table></div><ul><li><p>0으로 나누면 <code>s += ...</code>은 실행되지 않고, 그 아래 <code>s++</code>도 건너뛴 채 catch로 갑니다.</p></li><li><p>finally는 예외가 나든 안 나든 매번 실행됩니다. 그리고 예외를 잡았으므로 반복문은 멈추지 않고 다음 i로 넘어갑니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>102</code></p></div><div class="ex"><p><strong>종합 5 · Python · 딕셔너리 세기, 기본 인자 리스트</strong></p><pre><code>def f(a, k=[]):
+    for x in a:
+        if x % 2:
+            k.append(x)
+    return k
+
+d = {}
+for w in [&quot;ab&quot;, &quot;c&quot;, &quot;ab&quot;, &quot;de&quot;, &quot;c&quot;, &quot;ab&quot;]:
+    d[w] = d.get(w, 0) + 1
+r = f(list(d.values()))
+r2 = f([5, 6])
+print(d, r, r2 is r, sorted(d, key=lambda w: -d[w])[0])</code></pre><div class="tw"><table><thead><tr><th>실행한 것</th><th>결과</th></tr></thead><tbody><tr><td>단어 세기가 끝난 뒤 d</td><td>{&#x27;ab&#x27;: 3, &#x27;c&#x27;: 2, &#x27;de&#x27;: 1}</td></tr><tr><td>f([3, 2, 1]): 홀수만 k에 넣음</td><td>k = [3, 1], r이 이 리스트를 가리킴</td></tr><tr><td>f([5, 6]): 같은 k에 5를 넣음</td><td>k = [3, 1, 5], r2도 같은 리스트</td></tr><tr><td>횟수가 많은 순서로 정렬한 첫 키</td><td>ab</td></tr></tbody></table></div><ul><li><p><code>d.get(w, 0)</code>은 키가 없으면 0을 줍니다. 그래서 처음 본 단어는 1이 됩니다.</p></li><li><p>기본 인자 <code>k=[]</code>는 함수를 정의할 때 한 번만 만들어집니다. 두 번째 호출이 같은 리스트에 이어서 넣으므로, 출력할 때 r도 [3, 1, 5]입니다.</p></li><li><p><code>x % 2</code>는 홀수면 1이라 참으로 취급됩니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>{&#x27;ab&#x27;: 3, &#x27;c&#x27;: 2, &#x27;de&#x27;: 1} [3, 1, 5] True ab</code></p></div><div class="ex"><p><strong>종합 6 · Python · 클래스로 만든 스택과 슬라이싱</strong></p><pre><code>class Stack:
+    def __init__(self):
+        self.d = []
+    def push(self, x):
+        self.d.append(x)
+        return self
+    def pop(self):
+        return self.d.pop()
+
+s = Stack()
+for i in range(1, 6):
+    if i % 3 == 0:
+        s.pop()
+    else:
+        s.push(i * i)
+print(s.d, s.d[::-1][1:], sum(s.d[:2]))</code></pre><div class="tw"><table><thead><tr><th>i</th><th>한 일</th><th>s.d</th></tr></thead><tbody><tr><td>1</td><td>push(1)</td><td>[1]</td></tr><tr><td>2</td><td>push(4)</td><td>[1, 4]</td></tr><tr><td>3</td><td>3의 배수, pop()으로 4를 꺼냄</td><td>[1]</td></tr><tr><td>4</td><td>push(16)</td><td>[1, 16]</td></tr><tr><td>5</td><td>push(25)</td><td>[1, 16, 25]</td></tr></tbody></table></div><ul><li><p><code>range(1, 6)</code>은 1부터 5까지입니다. 6은 포함하지 않습니다.</p></li><li><p><code>s.d[::-1][1:]</code>은 뒤집은 [25, 16, 1]에서 맨 앞을 뺀 [16, 1]입니다.</p></li><li><p><code>s.d[:2]</code>는 앞의 두 개 [1, 16]이라 합이 17입니다.</p></li></ul><p class="exo"><strong>출력</strong> <code>[1, 16, 25] [16, 1] 17</code></p></div><h3 id="단답형-대비">단답형 대비</h3>
 <ul><li><p><strong>영문 약어는 철자까지 정확히</strong>: ARP, MQTT, NFV, SDN, TDD, AJAX, HRN, DCL, APT 등. 한글로 물으면 한글로, 영문으로 물으면 영문으로 쓰는 것이 안전합니다.</p></li><li><p><strong>실기 단골 묶음</strong>: 보안 공격(SQL 삽입, XSS, CSRF, Smurf, Land, SYN Flooding, 랜섬웨어), 디자인 패턴 이름, 테스트 기법(경계값 분석, 회귀 테스트, 스텁·드라이버), 결합도·응집도 이름, 정규형, 프로토콜(ARP, ICMP, TCP 3-way handshake), 신기술 용어</p></li><li><p><strong>&quot;쓰시오&quot; 문제는 개수를 확인</strong>: “3가지를 쓰시오”면 정확히 3개를 씁니다.</p></li></ul>
 <h3 id="답안-작성-요령">답안 작성 요령</h3>
 <ol><li><p>출력 결과는 <strong>공백과 줄바꿈까지</strong> 프로그램이 출력하는 그대로 씁니다.</p></li><li><p>문자열 출력에 따옴표를 붙이지 않습니다. Python 리스트는 <code>[1, 2, 3]</code>처럼 대괄호까지 씁니다.</p></li><li><p>모르는 문제도 비워 두지 말고, 핵심 키워드라도 씁니다.</p></li><li><p>문제은행 앱의 <strong>실기 모드</strong>에서 코드·SQL·단답을 직접 입력하며 연습하고, 모의고사에서 60점 이상이 안정적으로 나올 때까지 반복합니다.</p></li></ol>
