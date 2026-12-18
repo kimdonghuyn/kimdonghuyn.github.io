@@ -80,16 +80,29 @@ figcaption{color:var(--mute);font-size:14px;margin-top:6px}
 @media (max-width:820px){.lay{grid-template-columns:1fr;gap:8px}nav.toc{position:static;max-height:none;border:1px solid var(--line);border-radius:8px;padding:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{header.top a,.tb,nav.toc{display:none}.lay{display:block}}
+body>header.top{background:var(--acc);color:#fff}
+body>header.top .wrap{box-sizing:border-box;letter-spacing:0;word-spacing:0;font-family:'Noto Sans KR',system-ui,sans-serif;max-width:1000px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;line-height:1.3;font-size:15px}
+body>header.top .wrap *{box-sizing:border-box;line-height:1.3;margin:0}
+body>header.top .brand{font-size:18px;font-weight:800;color:#fff;text-decoration:none;background:none;padding:0;min-height:40px;display:inline-flex;align-items:center;border-radius:0}
+body>header.top .wrap .gnav{display:flex;gap:6px;margin-left:14px}
+body>header.top .wrap .tb{margin-left:auto}
+body>header.top .gnav a{background:rgba(0,0,0,.18);border-radius:8px;padding:8px 14px;min-height:40px;color:#fff;font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+body>header.top .gnav a[aria-current]{background:#fff;color:var(--acc)}
+body>header.top .tb{background:rgba(0,0,0,.18);border:0;border-radius:8px;padding:8px 10px;min-height:40px;color:#fff;cursor:pointer;display:inline-flex;align-items:center}
+body>header.top a:focus-visible,body>header.top button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (max-width:640px){body>header.top .wrap .gnav{order:3;flex-basis:100%;margin-left:0}body>header.top .gnav a{flex:1;padding:8px 4px;font-size:14px}}
+@media print{body>header.top{display:none}}
+
 </style>
 <script>try{var t=localStorage.getItem('jpc-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="top"><div class="wrap"><p class="t">정보처리기사 실기 노트</p><span style="display:flex;gap:8px;flex-wrap:wrap"><a href="../note/">필기 노트</a><a href="../silgi/" aria-current="page">실기 노트</a><a href="../">문제은행</a><a href="../run/">코드 실행</a><a href="../silgi.pdf">PDF</a><button type="button" id="themeBtn" class="tb" style="padding:8px 10px;display:inline-flex;align-items:center;cursor:pointer"></button></span></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="../">정보처리기사</a><nav class="gnav" aria-label="주 메뉴"><a href="../">문제은행</a><a href="../note/">필기 노트</a><a href="../silgi/" aria-current="page">실기 노트</a><a href="../run/">코드 실행</a></nav><button type="button" id="themeBtn" class="tb"></button></div></header>
 <div class="wrap lay">
 <nav class="toc" aria-label="목차"><strong>목차</strong><ol><li><a href="#실기-시험-방식과-공부-순서">실기 시험 방식과 공부 순서</a></li><li><a href="#실기-대비-노트">실기 대비 노트</a></li><li><a href="#최근-실기-기출-경향-보충-20252026">최근 실기 기출 경향 보충 (2025~2026)</a></li></ol></nav>
 <main>
 <h1>정보처리기사 실기 대비 노트</h1>
-<p class="date">2026-12-18</p>
+<p class="date">2026-12-18 · <a href="../silgi.pdf">PDF로 받기</a></p>
 <h2 id="실기-시험-방식과-공부-순서">실기 시험 방식과 공부 순서</h2>
 <p>실기는 컴퓨터로 코드를 짜는 시험이 아니라 문제지를 보고 답을 적는 필답형입니다. 20문항을 2시간 30분 동안 풀고, 100점 만점에 60점 이상이면 합격입니다.</p>
 <div class="tw"><table><thead><tr><th>유형</th><th>시험에서 하는 일</th><th>준비 방법</th></tr></thead><tbody>
